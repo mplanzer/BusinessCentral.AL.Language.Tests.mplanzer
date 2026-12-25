@@ -2978,24 +2978,108 @@ codeunit 56000 "PGF Failed Link Beside Tests"
     end;
 
     [TryFunction]
-    local procedure TryStep398(var P: TestPage "PGF Document Kind Factbox"; var Result: Text)
+    local procedure TryStep398(var P: TestPage "PGF Card Lines Factbox"; var Result: Text)
+    begin
+        Result := '';
+        Result := Format(P.Lines.Descr.AsInteger());
+    end;
+
+    [TryFunction]
+    local procedure TryStep399(var P: TestPage "PGF Card Lines Factbox"; var Result: Text)
+    begin
+        Result := '';
+        Result := Format(P.Lines.Descr.AsDecimal());
+    end;
+
+    [TryFunction]
+    local procedure TryStep400(var P: TestPage "PGF Card Lines Factbox"; var Result: Text)
+    begin
+        Result := '';
+        Result := Format(P.Lines.Descr.AsBoolean());
+    end;
+
+    [TryFunction]
+    local procedure TryStep401(var P: TestPage "PGF Card Lines Factbox"; var Result: Text)
+    begin
+        Result := '';
+        Result := Format(P.Lines.Descr.AsDate());
+    end;
+
+    [TryFunction]
+    local procedure TryStep402(var P: TestPage "PGF Card Lines Factbox"; var Result: Text)
+    begin
+        Result := '';
+        Result := Format(P.Lines.Descr.AsTime());
+    end;
+
+    [TryFunction]
+    local procedure TryStep403(var P: TestPage "PGF Card Lines Factbox"; var Result: Text)
+    begin
+        Result := '';
+        Result := Format(P.Lines.Descr.AsDateTime());
+    end;
+
+    [TryFunction]
+    local procedure TryStep404(var P: TestPage "PGF Document Kind Factbox"; var Result: Text)
     begin
         Result := '';
         P.Filter.SetFilter("Code", 'H2');
     end;
 
     [TryFunction]
-    local procedure TryStep399(var P: TestPage "PGF Document Kind Factbox"; var Result: Text)
+    local procedure TryStep405(var P: TestPage "PGF Document Kind Factbox"; var Result: Text)
     begin
         Result := '';
         P.Filter.SetFilter("Code", '');
     end;
 
     [TryFunction]
-    local procedure TryStep400(var P: TestPage "PGF Document Lines Factbox"; var Result: Text)
+    local procedure TryStep406(var P: TestPage "PGF Document Lines Factbox"; var Result: Text)
     begin
         Result := '';
         Result := Format(P.Lines.Editable());
+    end;
+
+    [TryFunction]
+    local procedure TryStep407(var P: TestPage "PGF Document Lines Factbox"; var Result: Text)
+    begin
+        Result := '';
+        Result := Format(P.Lines.Descr.AsInteger());
+    end;
+
+    [TryFunction]
+    local procedure TryStep408(var P: TestPage "PGF Document Lines Factbox"; var Result: Text)
+    begin
+        Result := '';
+        Result := Format(P.Lines.Descr.AsDecimal());
+    end;
+
+    [TryFunction]
+    local procedure TryStep409(var P: TestPage "PGF Document Lines Factbox"; var Result: Text)
+    begin
+        Result := '';
+        Result := Format(P.Lines.Descr.AsBoolean());
+    end;
+
+    [TryFunction]
+    local procedure TryStep410(var P: TestPage "PGF Document Lines Factbox"; var Result: Text)
+    begin
+        Result := '';
+        Result := Format(P.Lines.Descr.AsDate());
+    end;
+
+    [TryFunction]
+    local procedure TryStep411(var P: TestPage "PGF Document Lines Factbox"; var Result: Text)
+    begin
+        Result := '';
+        Result := Format(P.Lines.Descr.AsTime());
+    end;
+
+    [TryFunction]
+    local procedure TryStep412(var P: TestPage "PGF Document Lines Factbox"; var Result: Text)
+    begin
+        Result := '';
+        Result := Format(P.Lines.Descr.AsDateTime());
     end;
 
     [Test]
@@ -10007,6 +10091,111 @@ codeunit 56000 "PGF Failed Link Beside Tests"
     end;
 
     [Test]
+    procedure Card_Factbox_Refused_ReadAsInteger()
+    var
+        P: TestPage "PGF Card Lines Factbox";
+        Result: Text;
+    begin
+        Initialize();
+        Seed('all', '');
+        ObserveStep('open', TryStep108(P, Result), Result);
+        ObserveStep('as-integer', TryStep398(P, Result), Result);
+        P.Close();
+        ObserveEnd();
+        Observer.Expect('open', 'ok ');
+        Observer.Expect('log-open', 'NEW(H1 0) AGCR(H1 0)');
+        Observer.Expect('as-integer', 'ok 0');
+        Observer.Expect('log-as-integer', '');
+        Observer.Expect('log-close', '');
+        Observer.Expect('stored', 'H1:note 1:K1;');
+        Observer.Verify();
+    end;
+
+    [Test]
+    procedure Card_Factbox_Refused_ReadAsDecimal()
+    var
+        P: TestPage "PGF Card Lines Factbox";
+        Result: Text;
+    begin
+        Initialize();
+        Seed('all', '');
+        ObserveStep('open', TryStep108(P, Result), Result);
+        ObserveStep('as-decimal', TryStep399(P, Result), Result);
+        P.Close();
+        ObserveEnd();
+        Observer.Expect('open', 'ok ');
+        Observer.Expect('log-open', 'NEW(H1 0) AGCR(H1 0)');
+        Observer.Expect('as-decimal', 'ok 0');
+        Observer.Expect('log-as-decimal', '');
+        Observer.Expect('log-close', '');
+        Observer.Expect('stored', 'H1:note 1:K1;');
+        Observer.Verify();
+    end;
+
+    [Test]
+    procedure Card_Factbox_Refused_ReadAsBoolean()
+    var
+        P: TestPage "PGF Card Lines Factbox";
+        Result: Text;
+    begin
+        Initialize();
+        Seed('all', '');
+        ObserveStep('open', TryStep108(P, Result), Result);
+        ObserveStep('as-boolean', TryStep400(P, Result), Result);
+        P.Close();
+        ObserveEnd();
+        Observer.Expect('open', 'ok ');
+        Observer.Expect('log-open', 'NEW(H1 0) AGCR(H1 0)');
+        Observer.Expect('as-boolean', 'ok No');
+        Observer.Expect('log-as-boolean', '');
+        Observer.Expect('log-close', '');
+        Observer.Expect('stored', 'H1:note 1:K1;');
+        Observer.Verify();
+    end;
+
+    [Test]
+    procedure Card_Factbox_Refused_ReadAsDate()
+    var
+        P: TestPage "PGF Card Lines Factbox";
+        Result: Text;
+    begin
+        Initialize();
+        Seed('all', '');
+        ObserveStep('open', TryStep108(P, Result), Result);
+        ObserveStep('as-date', TryStep401(P, Result), Result);
+        P.Close();
+        ObserveEnd();
+        Observer.Expect('open', 'ok ');
+        Observer.Expect('log-open', 'NEW(H1 0) AGCR(H1 0)');
+        Observer.Expect('as-date', 'ok ');
+        Observer.Expect('log-as-date', '');
+        Observer.Expect('log-close', '');
+        Observer.Expect('stored', 'H1:note 1:K1;');
+        Observer.Verify();
+    end;
+
+    [Test]
+    procedure Card_Factbox_Refused_ReadAsTime()
+    var
+        P: TestPage "PGF Card Lines Factbox";
+        Result: Text;
+    begin
+        Initialize();
+        Seed('all', '');
+        ObserveStep('open', TryStep108(P, Result), Result);
+        ObserveStep('as-time', TryStep402(P, Result), Result);
+        P.Close();
+        ObserveEnd();
+        Observer.Expect('open', 'ok ');
+        Observer.Expect('log-open', 'NEW(H1 0) AGCR(H1 0)');
+        Observer.Expect('as-time', 'ok ');
+        Observer.Expect('log-as-time', '');
+        Observer.Expect('log-close', '');
+        Observer.Expect('stored', 'H1:note 1:K1;');
+        Observer.Verify();
+    end;
+
+    [Test]
     procedure Card_Factbox_Accepted_SameLinkValue_HostFilter()
     var
         P: TestPage "PGF Card Kind Factbox";
@@ -10073,6 +10262,111 @@ codeunit 56000 "PGF Failed Link Beside Tests"
     end;
 
     [Test]
+    procedure Card_Factbox_Accepted_ReadAsInteger()
+    var
+        P: TestPage "PGF Card Lines Factbox";
+        Result: Text;
+    begin
+        Initialize();
+        Seed('', '');
+        ObserveStep('open', TryStep108(P, Result), Result);
+        ObserveStep('as-integer', TryStep398(P, Result), Result);
+        P.Close();
+        ObserveEnd();
+        Observer.Expect('open', 'ok ');
+        Observer.Expect('log-open', 'NEW(H1 0) AGCR(H1 0)');
+        Observer.Expect('as-integer', 'ok 0');
+        Observer.Expect('log-as-integer', '');
+        Observer.Expect('log-close', '');
+        Observer.Expect('stored', 'H1:note 1:K1;');
+        Observer.Verify();
+    end;
+
+    [Test]
+    procedure Card_Factbox_Accepted_ReadAsDecimal()
+    var
+        P: TestPage "PGF Card Lines Factbox";
+        Result: Text;
+    begin
+        Initialize();
+        Seed('', '');
+        ObserveStep('open', TryStep108(P, Result), Result);
+        ObserveStep('as-decimal', TryStep399(P, Result), Result);
+        P.Close();
+        ObserveEnd();
+        Observer.Expect('open', 'ok ');
+        Observer.Expect('log-open', 'NEW(H1 0) AGCR(H1 0)');
+        Observer.Expect('as-decimal', 'ok 0');
+        Observer.Expect('log-as-decimal', '');
+        Observer.Expect('log-close', '');
+        Observer.Expect('stored', 'H1:note 1:K1;');
+        Observer.Verify();
+    end;
+
+    [Test]
+    procedure Card_Factbox_Accepted_ReadAsBoolean()
+    var
+        P: TestPage "PGF Card Lines Factbox";
+        Result: Text;
+    begin
+        Initialize();
+        Seed('', '');
+        ObserveStep('open', TryStep108(P, Result), Result);
+        ObserveStep('as-boolean', TryStep400(P, Result), Result);
+        P.Close();
+        ObserveEnd();
+        Observer.Expect('open', 'ok ');
+        Observer.Expect('log-open', 'NEW(H1 0) AGCR(H1 0)');
+        Observer.Expect('as-boolean', 'ok No');
+        Observer.Expect('log-as-boolean', '');
+        Observer.Expect('log-close', '');
+        Observer.Expect('stored', 'H1:note 1:K1;');
+        Observer.Verify();
+    end;
+
+    [Test]
+    procedure Card_Factbox_Accepted_ReadAsDate()
+    var
+        P: TestPage "PGF Card Lines Factbox";
+        Result: Text;
+    begin
+        Initialize();
+        Seed('', '');
+        ObserveStep('open', TryStep108(P, Result), Result);
+        ObserveStep('as-date', TryStep401(P, Result), Result);
+        P.Close();
+        ObserveEnd();
+        Observer.Expect('open', 'ok ');
+        Observer.Expect('log-open', 'NEW(H1 0) AGCR(H1 0)');
+        Observer.Expect('as-date', 'ok ');
+        Observer.Expect('log-as-date', '');
+        Observer.Expect('log-close', '');
+        Observer.Expect('stored', 'H1:note 1:K1;');
+        Observer.Verify();
+    end;
+
+    [Test]
+    procedure Card_Factbox_Accepted_ReadAsTime()
+    var
+        P: TestPage "PGF Card Lines Factbox";
+        Result: Text;
+    begin
+        Initialize();
+        Seed('', '');
+        ObserveStep('open', TryStep108(P, Result), Result);
+        ObserveStep('as-time', TryStep402(P, Result), Result);
+        P.Close();
+        ObserveEnd();
+        Observer.Expect('open', 'ok ');
+        Observer.Expect('log-open', 'NEW(H1 0) AGCR(H1 0)');
+        Observer.Expect('as-time', 'ok ');
+        Observer.Expect('log-as-time', '');
+        Observer.Expect('log-close', '');
+        Observer.Expect('stored', 'H1:note 1:K1;');
+        Observer.Verify();
+    end;
+
+    [Test]
     procedure Document_Factbox_Refused_SameLinkValue_HostFilter()
     var
         P: TestPage "PGF Document Kind Factbox";
@@ -10081,9 +10375,9 @@ codeunit 56000 "PGF Failed Link Beside Tests"
         Initialize();
         Seed('all', 'H');
         ObserveStep('open', TryStep387(P, Result), Result);
-        ObserveStep('host-filter', TryStep398(P, Result), Result);
+        ObserveStep('host-filter', TryStep404(P, Result), Result);
         ObserveStep('last', TryStep389(P, Result), Result);
-        ObserveStep('host-filter#2', TryStep399(P, Result), Result);
+        ObserveStep('host-filter#2', TryStep405(P, Result), Result);
         ObserveStep('last#2', TryStep389(P, Result), Result);
         ObserveStep('goto-h2', TryStep392(P, Result), Result);
         ObserveStep('goto-h2-again', TryStep392(P, Result), Result);
@@ -10120,9 +10414,9 @@ codeunit 56000 "PGF Failed Link Beside Tests"
         Initialize();
         Seed('all', '');
         ObserveStep('open', TryStep248(P, Result), Result);
-        ObserveStep('part-editable', TryStep400(P, Result), Result);
+        ObserveStep('part-editable', TryStep406(P, Result), Result);
         ObserveStep('refresh', TryStep251(P, Result), Result);
-        ObserveStep('part-editable#2', TryStep400(P, Result), Result);
+        ObserveStep('part-editable#2', TryStep406(P, Result), Result);
         P.Close();
         ObserveEnd();
         Observer.Expect('open', 'ok ');
@@ -10139,6 +10433,111 @@ codeunit 56000 "PGF Failed Link Beside Tests"
     end;
 
     [Test]
+    procedure Document_Factbox_Refused_ReadAsInteger()
+    var
+        P: TestPage "PGF Document Lines Factbox";
+        Result: Text;
+    begin
+        Initialize();
+        Seed('all', '');
+        ObserveStep('open', TryStep248(P, Result), Result);
+        ObserveStep('as-integer', TryStep407(P, Result), Result);
+        P.Close();
+        ObserveEnd();
+        Observer.Expect('open', 'ok ');
+        Observer.Expect('log-open', 'NEW(H1 0) AGCR(H1 0)');
+        Observer.Expect('as-integer', 'ok 0');
+        Observer.Expect('log-as-integer', '');
+        Observer.Expect('log-close', '');
+        Observer.Expect('stored', 'H1:note 1:K1;');
+        Observer.Verify();
+    end;
+
+    [Test]
+    procedure Document_Factbox_Refused_ReadAsDecimal()
+    var
+        P: TestPage "PGF Document Lines Factbox";
+        Result: Text;
+    begin
+        Initialize();
+        Seed('all', '');
+        ObserveStep('open', TryStep248(P, Result), Result);
+        ObserveStep('as-decimal', TryStep408(P, Result), Result);
+        P.Close();
+        ObserveEnd();
+        Observer.Expect('open', 'ok ');
+        Observer.Expect('log-open', 'NEW(H1 0) AGCR(H1 0)');
+        Observer.Expect('as-decimal', 'ok 0');
+        Observer.Expect('log-as-decimal', '');
+        Observer.Expect('log-close', '');
+        Observer.Expect('stored', 'H1:note 1:K1;');
+        Observer.Verify();
+    end;
+
+    [Test]
+    procedure Document_Factbox_Refused_ReadAsBoolean()
+    var
+        P: TestPage "PGF Document Lines Factbox";
+        Result: Text;
+    begin
+        Initialize();
+        Seed('all', '');
+        ObserveStep('open', TryStep248(P, Result), Result);
+        ObserveStep('as-boolean', TryStep409(P, Result), Result);
+        P.Close();
+        ObserveEnd();
+        Observer.Expect('open', 'ok ');
+        Observer.Expect('log-open', 'NEW(H1 0) AGCR(H1 0)');
+        Observer.Expect('as-boolean', 'ok No');
+        Observer.Expect('log-as-boolean', '');
+        Observer.Expect('log-close', '');
+        Observer.Expect('stored', 'H1:note 1:K1;');
+        Observer.Verify();
+    end;
+
+    [Test]
+    procedure Document_Factbox_Refused_ReadAsDate()
+    var
+        P: TestPage "PGF Document Lines Factbox";
+        Result: Text;
+    begin
+        Initialize();
+        Seed('all', '');
+        ObserveStep('open', TryStep248(P, Result), Result);
+        ObserveStep('as-date', TryStep410(P, Result), Result);
+        P.Close();
+        ObserveEnd();
+        Observer.Expect('open', 'ok ');
+        Observer.Expect('log-open', 'NEW(H1 0) AGCR(H1 0)');
+        Observer.Expect('as-date', 'ok ');
+        Observer.Expect('log-as-date', '');
+        Observer.Expect('log-close', '');
+        Observer.Expect('stored', 'H1:note 1:K1;');
+        Observer.Verify();
+    end;
+
+    [Test]
+    procedure Document_Factbox_Refused_ReadAsTime()
+    var
+        P: TestPage "PGF Document Lines Factbox";
+        Result: Text;
+    begin
+        Initialize();
+        Seed('all', '');
+        ObserveStep('open', TryStep248(P, Result), Result);
+        ObserveStep('as-time', TryStep411(P, Result), Result);
+        P.Close();
+        ObserveEnd();
+        Observer.Expect('open', 'ok ');
+        Observer.Expect('log-open', 'NEW(H1 0) AGCR(H1 0)');
+        Observer.Expect('as-time', 'ok ');
+        Observer.Expect('log-as-time', '');
+        Observer.Expect('log-close', '');
+        Observer.Expect('stored', 'H1:note 1:K1;');
+        Observer.Verify();
+    end;
+
+    [Test]
     procedure Document_Factbox_Accepted_SameLinkValue_HostFilter()
     var
         P: TestPage "PGF Document Kind Factbox";
@@ -10147,9 +10546,9 @@ codeunit 56000 "PGF Failed Link Beside Tests"
         Initialize();
         Seed('', 'H');
         ObserveStep('open', TryStep387(P, Result), Result);
-        ObserveStep('host-filter', TryStep398(P, Result), Result);
+        ObserveStep('host-filter', TryStep404(P, Result), Result);
         ObserveStep('last', TryStep389(P, Result), Result);
-        ObserveStep('host-filter#2', TryStep399(P, Result), Result);
+        ObserveStep('host-filter#2', TryStep405(P, Result), Result);
         ObserveStep('last#2', TryStep389(P, Result), Result);
         ObserveStep('goto-h2', TryStep392(P, Result), Result);
         ObserveStep('goto-h2-again', TryStep392(P, Result), Result);
@@ -10186,9 +10585,9 @@ codeunit 56000 "PGF Failed Link Beside Tests"
         Initialize();
         Seed('', '');
         ObserveStep('open', TryStep248(P, Result), Result);
-        ObserveStep('part-editable', TryStep400(P, Result), Result);
+        ObserveStep('part-editable', TryStep406(P, Result), Result);
         ObserveStep('refresh', TryStep251(P, Result), Result);
-        ObserveStep('part-editable#2', TryStep400(P, Result), Result);
+        ObserveStep('part-editable#2', TryStep406(P, Result), Result);
         P.Close();
         ObserveEnd();
         Observer.Expect('open', 'ok ');
@@ -10203,6 +10602,112 @@ codeunit 56000 "PGF Failed Link Beside Tests"
         Observer.Expect('stored', 'H1:note 1:K1;');
         Observer.Verify();
     end;
+
+    [Test]
+    procedure Document_Factbox_Accepted_ReadAsInteger()
+    var
+        P: TestPage "PGF Document Lines Factbox";
+        Result: Text;
+    begin
+        Initialize();
+        Seed('', '');
+        ObserveStep('open', TryStep248(P, Result), Result);
+        ObserveStep('as-integer', TryStep407(P, Result), Result);
+        P.Close();
+        ObserveEnd();
+        Observer.Expect('open', 'ok ');
+        Observer.Expect('log-open', 'NEW(H1 0) AGCR(H1 0)');
+        Observer.Expect('as-integer', 'ok 0');
+        Observer.Expect('log-as-integer', '');
+        Observer.Expect('log-close', '');
+        Observer.Expect('stored', 'H1:note 1:K1;');
+        Observer.Verify();
+    end;
+
+    [Test]
+    procedure Document_Factbox_Accepted_ReadAsDecimal()
+    var
+        P: TestPage "PGF Document Lines Factbox";
+        Result: Text;
+    begin
+        Initialize();
+        Seed('', '');
+        ObserveStep('open', TryStep248(P, Result), Result);
+        ObserveStep('as-decimal', TryStep408(P, Result), Result);
+        P.Close();
+        ObserveEnd();
+        Observer.Expect('open', 'ok ');
+        Observer.Expect('log-open', 'NEW(H1 0) AGCR(H1 0)');
+        Observer.Expect('as-decimal', 'ok 0');
+        Observer.Expect('log-as-decimal', '');
+        Observer.Expect('log-close', '');
+        Observer.Expect('stored', 'H1:note 1:K1;');
+        Observer.Verify();
+    end;
+
+    [Test]
+    procedure Document_Factbox_Accepted_ReadAsBoolean()
+    var
+        P: TestPage "PGF Document Lines Factbox";
+        Result: Text;
+    begin
+        Initialize();
+        Seed('', '');
+        ObserveStep('open', TryStep248(P, Result), Result);
+        ObserveStep('as-boolean', TryStep409(P, Result), Result);
+        P.Close();
+        ObserveEnd();
+        Observer.Expect('open', 'ok ');
+        Observer.Expect('log-open', 'NEW(H1 0) AGCR(H1 0)');
+        Observer.Expect('as-boolean', 'ok No');
+        Observer.Expect('log-as-boolean', '');
+        Observer.Expect('log-close', '');
+        Observer.Expect('stored', 'H1:note 1:K1;');
+        Observer.Verify();
+    end;
+
+    [Test]
+    procedure Document_Factbox_Accepted_ReadAsDate()
+    var
+        P: TestPage "PGF Document Lines Factbox";
+        Result: Text;
+    begin
+        Initialize();
+        Seed('', '');
+        ObserveStep('open', TryStep248(P, Result), Result);
+        ObserveStep('as-date', TryStep410(P, Result), Result);
+        P.Close();
+        ObserveEnd();
+        Observer.Expect('open', 'ok ');
+        Observer.Expect('log-open', 'NEW(H1 0) AGCR(H1 0)');
+        Observer.Expect('as-date', 'ok ');
+        Observer.Expect('log-as-date', '');
+        Observer.Expect('log-close', '');
+        Observer.Expect('stored', 'H1:note 1:K1;');
+        Observer.Verify();
+    end;
+
+    [Test]
+    procedure Document_Factbox_Accepted_ReadAsTime()
+    var
+        P: TestPage "PGF Document Lines Factbox";
+        Result: Text;
+    begin
+        Initialize();
+        Seed('', '');
+        ObserveStep('open', TryStep248(P, Result), Result);
+        ObserveStep('as-time', TryStep411(P, Result), Result);
+        P.Close();
+        ObserveEnd();
+        Observer.Expect('open', 'ok ');
+        Observer.Expect('log-open', 'NEW(H1 0) AGCR(H1 0)');
+        Observer.Expect('as-time', 'ok ');
+        Observer.Expect('log-as-time', '');
+        Observer.Expect('log-close', '');
+        Observer.Expect('stored', 'H1:note 1:K1;');
+        Observer.Verify();
+    end;
+
 }
 
 table 56701 "PGF Host Row"
