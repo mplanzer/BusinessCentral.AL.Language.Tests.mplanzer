@@ -10,7 +10,7 @@
 //   - the test types another value, the same value or a blank one into the host field the link reads (and when the host's row is stored), or an action changes it;
 //   - a second, third or fifth part before or after it: linked or not, with rows or without, one that fails too, one in the FactBoxes area;
 //   - the same part in the FactBoxes area, alone, with a lines part or with a second FactBox, as ListPart and CardPart, where BC validates nothing until the test calls New (with a refused value New ends the test: not recorded);
-//   - another row of the host, with another or the same link value, an update of the part itself and a filter with that part in the FactBoxes area, and a filter that leaves no row in a second part;
+//   - another row of the host, with another or the same link value, a filter on the host, an update of the part itself and a filter with that part in the FactBoxes area, and a filter that leaves no row in a second part;
 //   - a link value the TableRelation of the field refuses;
 //   - Editable of the host's fields, and an action whose code changes Rec and saves;
 //   - two link fields of the key. BC validates them in the order of the key: that order, the field numbers and the order in the
@@ -2954,6 +2954,48 @@ codeunit 56000 "PGF Failed Link Beside Tests"
     begin
         Result := '';
         Result := Format(P.First());
+    end;
+
+    [TryFunction]
+    local procedure TryStep395(var P: TestPage "PGF Card Kind Factbox"; var Result: Text)
+    begin
+        Result := '';
+        P.Filter.SetFilter("Code", 'H2');
+    end;
+
+    [TryFunction]
+    local procedure TryStep396(var P: TestPage "PGF Card Kind Factbox"; var Result: Text)
+    begin
+        Result := '';
+        P.Filter.SetFilter("Code", '');
+    end;
+
+    [TryFunction]
+    local procedure TryStep397(var P: TestPage "PGF Card Lines Factbox"; var Result: Text)
+    begin
+        Result := '';
+        Result := Format(P.Lines.Editable());
+    end;
+
+    [TryFunction]
+    local procedure TryStep398(var P: TestPage "PGF Document Kind Factbox"; var Result: Text)
+    begin
+        Result := '';
+        P.Filter.SetFilter("Code", 'H2');
+    end;
+
+    [TryFunction]
+    local procedure TryStep399(var P: TestPage "PGF Document Kind Factbox"; var Result: Text)
+    begin
+        Result := '';
+        P.Filter.SetFilter("Code", '');
+    end;
+
+    [TryFunction]
+    local procedure TryStep400(var P: TestPage "PGF Document Lines Factbox"; var Result: Text)
+    begin
+        Result := '';
+        Result := Format(P.Lines.Editable());
     end;
 
     [Test]
@@ -9895,6 +9937,270 @@ codeunit 56000 "PGF Failed Link Beside Tests"
         Observer.Expect('log-last#2', '');
         Observer.Expect('log-close', '');
         Observer.Expect('stored', 'H1:note 1:K1;H2:note 1:K1;');
+        Observer.Verify();
+    end;
+
+    [Test]
+    procedure Card_Factbox_Refused_SameLinkValue_HostFilter()
+    var
+        P: TestPage "PGF Card Kind Factbox";
+        Result: Text;
+    begin
+        Initialize();
+        Seed('all', 'H');
+        ObserveStep('open', TryStep378(P, Result), Result);
+        ObserveStep('host-filter', TryStep395(P, Result), Result);
+        ObserveStep('last', TryStep380(P, Result), Result);
+        ObserveStep('host-filter#2', TryStep396(P, Result), Result);
+        ObserveStep('last#2', TryStep380(P, Result), Result);
+        ObserveStep('goto-h2', TryStep383(P, Result), Result);
+        ObserveStep('goto-h2-again', TryStep383(P, Result), Result);
+        ObserveStep('last#3', TryStep380(P, Result), Result);
+        P.Close();
+        ObserveEnd();
+        Observer.Expect('open', 'ok ');
+        Observer.Expect('log-open', 'NEW(K1 0) AGCR(K1 0)');
+        Observer.Expect('host-filter', 'ok ');
+        Observer.Expect('log-host-filter', '');
+        Observer.Expect('last', 'ok No');
+        Observer.Expect('log-last', '');
+        Observer.Expect('host-filter#2', 'ok ');
+        Observer.Expect('log-host-filter#2', '');
+        Observer.Expect('last#2', 'ok No');
+        Observer.Expect('log-last#2', '');
+        Observer.Expect('goto-h2', 'ok Yes');
+        Observer.Expect('log-goto-h2', '');
+        Observer.Expect('goto-h2-again', 'ok Yes');
+        Observer.Expect('log-goto-h2-again', '');
+        Observer.Expect('last#3', 'ok No');
+        Observer.Expect('log-last#3', '');
+        Observer.Expect('log-close', '');
+        Observer.Expect('stored', 'H1:note 1:K1;H2:note 1:K1;');
+        Observer.Verify();
+    end;
+
+    [Test]
+    procedure Card_Factbox_Refused_PartEditable()
+    var
+        P: TestPage "PGF Card Lines Factbox";
+        Result: Text;
+    begin
+        Initialize();
+        Seed('all', '');
+        ObserveStep('open', TryStep108(P, Result), Result);
+        ObserveStep('part-editable', TryStep397(P, Result), Result);
+        ObserveStep('refresh', TryStep111(P, Result), Result);
+        ObserveStep('part-editable#2', TryStep397(P, Result), Result);
+        P.Close();
+        ObserveEnd();
+        Observer.Expect('open', 'ok ');
+        Observer.Expect('log-open', 'NEW(H1 0) AGCR(H1 0)');
+        Observer.Expect('part-editable', 'ok No');
+        Observer.Expect('log-part-editable', '');
+        Observer.Expect('refresh', 'ok ');
+        Observer.Expect('log-refresh', 'NEW(H1 0) AGCR(H1 0)');
+        Observer.Expect('part-editable#2', 'ok No');
+        Observer.Expect('log-part-editable#2', '');
+        Observer.Expect('log-close', '');
+        Observer.Expect('stored', 'H1:note 1:K1;');
+        Observer.Verify();
+    end;
+
+    [Test]
+    procedure Card_Factbox_Accepted_SameLinkValue_HostFilter()
+    var
+        P: TestPage "PGF Card Kind Factbox";
+        Result: Text;
+    begin
+        Initialize();
+        Seed('', 'H');
+        ObserveStep('open', TryStep378(P, Result), Result);
+        ObserveStep('host-filter', TryStep395(P, Result), Result);
+        ObserveStep('last', TryStep380(P, Result), Result);
+        ObserveStep('host-filter#2', TryStep396(P, Result), Result);
+        ObserveStep('last#2', TryStep380(P, Result), Result);
+        ObserveStep('goto-h2', TryStep383(P, Result), Result);
+        ObserveStep('goto-h2-again', TryStep383(P, Result), Result);
+        ObserveStep('last#3', TryStep380(P, Result), Result);
+        P.Close();
+        ObserveEnd();
+        Observer.Expect('open', 'ok ');
+        Observer.Expect('log-open', 'NEW(K1 0) AGCR(K1 0)');
+        Observer.Expect('host-filter', 'ok ');
+        Observer.Expect('log-host-filter', '');
+        Observer.Expect('last', 'ok No');
+        Observer.Expect('log-last', '');
+        Observer.Expect('host-filter#2', 'ok ');
+        Observer.Expect('log-host-filter#2', '');
+        Observer.Expect('last#2', 'ok No');
+        Observer.Expect('log-last#2', '');
+        Observer.Expect('goto-h2', 'ok Yes');
+        Observer.Expect('log-goto-h2', '');
+        Observer.Expect('goto-h2-again', 'ok Yes');
+        Observer.Expect('log-goto-h2-again', '');
+        Observer.Expect('last#3', 'ok No');
+        Observer.Expect('log-last#3', '');
+        Observer.Expect('log-close', '');
+        Observer.Expect('stored', 'H1:note 1:K1;H2:note 1:K1;');
+        Observer.Verify();
+    end;
+
+    [Test]
+    procedure Card_Factbox_Accepted_PartEditable()
+    var
+        P: TestPage "PGF Card Lines Factbox";
+        Result: Text;
+    begin
+        Initialize();
+        Seed('', '');
+        ObserveStep('open', TryStep108(P, Result), Result);
+        ObserveStep('part-editable', TryStep397(P, Result), Result);
+        ObserveStep('refresh', TryStep111(P, Result), Result);
+        ObserveStep('part-editable#2', TryStep397(P, Result), Result);
+        P.Close();
+        ObserveEnd();
+        Observer.Expect('open', 'ok ');
+        Observer.Expect('log-open', 'NEW(H1 0) AGCR(H1 0)');
+        Observer.Expect('part-editable', 'ok No');
+        Observer.Expect('log-part-editable', '');
+        Observer.Expect('refresh', 'ok ');
+        Observer.Expect('log-refresh', 'NEW(H1 0) AGCR(H1 0)');
+        Observer.Expect('part-editable#2', 'ok No');
+        Observer.Expect('log-part-editable#2', '');
+        Observer.Expect('log-close', '');
+        Observer.Expect('stored', 'H1:note 1:K1;');
+        Observer.Verify();
+    end;
+
+    [Test]
+    procedure Document_Factbox_Refused_SameLinkValue_HostFilter()
+    var
+        P: TestPage "PGF Document Kind Factbox";
+        Result: Text;
+    begin
+        Initialize();
+        Seed('all', 'H');
+        ObserveStep('open', TryStep387(P, Result), Result);
+        ObserveStep('host-filter', TryStep398(P, Result), Result);
+        ObserveStep('last', TryStep389(P, Result), Result);
+        ObserveStep('host-filter#2', TryStep399(P, Result), Result);
+        ObserveStep('last#2', TryStep389(P, Result), Result);
+        ObserveStep('goto-h2', TryStep392(P, Result), Result);
+        ObserveStep('goto-h2-again', TryStep392(P, Result), Result);
+        ObserveStep('last#3', TryStep389(P, Result), Result);
+        P.Close();
+        ObserveEnd();
+        Observer.Expect('open', 'ok ');
+        Observer.Expect('log-open', 'NEW(K1 0) AGCR(K1 0)');
+        Observer.Expect('host-filter', 'ok ');
+        Observer.Expect('log-host-filter', '');
+        Observer.Expect('last', 'ok No');
+        Observer.Expect('log-last', '');
+        Observer.Expect('host-filter#2', 'ok ');
+        Observer.Expect('log-host-filter#2', '');
+        Observer.Expect('last#2', 'ok No');
+        Observer.Expect('log-last#2', '');
+        Observer.Expect('goto-h2', 'ok Yes');
+        Observer.Expect('log-goto-h2', '');
+        Observer.Expect('goto-h2-again', 'ok Yes');
+        Observer.Expect('log-goto-h2-again', '');
+        Observer.Expect('last#3', 'ok No');
+        Observer.Expect('log-last#3', '');
+        Observer.Expect('log-close', '');
+        Observer.Expect('stored', 'H1:note 1:K1;H2:note 1:K1;');
+        Observer.Verify();
+    end;
+
+    [Test]
+    procedure Document_Factbox_Refused_PartEditable()
+    var
+        P: TestPage "PGF Document Lines Factbox";
+        Result: Text;
+    begin
+        Initialize();
+        Seed('all', '');
+        ObserveStep('open', TryStep248(P, Result), Result);
+        ObserveStep('part-editable', TryStep400(P, Result), Result);
+        ObserveStep('refresh', TryStep251(P, Result), Result);
+        ObserveStep('part-editable#2', TryStep400(P, Result), Result);
+        P.Close();
+        ObserveEnd();
+        Observer.Expect('open', 'ok ');
+        Observer.Expect('log-open', 'NEW(H1 0) AGCR(H1 0)');
+        Observer.Expect('part-editable', 'ok No');
+        Observer.Expect('log-part-editable', '');
+        Observer.Expect('refresh', 'ok ');
+        Observer.Expect('log-refresh', 'NEW(H1 0) AGCR(H1 0)');
+        Observer.Expect('part-editable#2', 'ok No');
+        Observer.Expect('log-part-editable#2', '');
+        Observer.Expect('log-close', '');
+        Observer.Expect('stored', 'H1:note 1:K1;');
+        Observer.Verify();
+    end;
+
+    [Test]
+    procedure Document_Factbox_Accepted_SameLinkValue_HostFilter()
+    var
+        P: TestPage "PGF Document Kind Factbox";
+        Result: Text;
+    begin
+        Initialize();
+        Seed('', 'H');
+        ObserveStep('open', TryStep387(P, Result), Result);
+        ObserveStep('host-filter', TryStep398(P, Result), Result);
+        ObserveStep('last', TryStep389(P, Result), Result);
+        ObserveStep('host-filter#2', TryStep399(P, Result), Result);
+        ObserveStep('last#2', TryStep389(P, Result), Result);
+        ObserveStep('goto-h2', TryStep392(P, Result), Result);
+        ObserveStep('goto-h2-again', TryStep392(P, Result), Result);
+        ObserveStep('last#3', TryStep389(P, Result), Result);
+        P.Close();
+        ObserveEnd();
+        Observer.Expect('open', 'ok ');
+        Observer.Expect('log-open', 'NEW(K1 0) AGCR(K1 0)');
+        Observer.Expect('host-filter', 'ok ');
+        Observer.Expect('log-host-filter', '');
+        Observer.Expect('last', 'ok No');
+        Observer.Expect('log-last', '');
+        Observer.Expect('host-filter#2', 'ok ');
+        Observer.Expect('log-host-filter#2', '');
+        Observer.Expect('last#2', 'ok No');
+        Observer.Expect('log-last#2', '');
+        Observer.Expect('goto-h2', 'ok Yes');
+        Observer.Expect('log-goto-h2', '');
+        Observer.Expect('goto-h2-again', 'ok Yes');
+        Observer.Expect('log-goto-h2-again', '');
+        Observer.Expect('last#3', 'ok No');
+        Observer.Expect('log-last#3', '');
+        Observer.Expect('log-close', '');
+        Observer.Expect('stored', 'H1:note 1:K1;H2:note 1:K1;');
+        Observer.Verify();
+    end;
+
+    [Test]
+    procedure Document_Factbox_Accepted_PartEditable()
+    var
+        P: TestPage "PGF Document Lines Factbox";
+        Result: Text;
+    begin
+        Initialize();
+        Seed('', '');
+        ObserveStep('open', TryStep248(P, Result), Result);
+        ObserveStep('part-editable', TryStep400(P, Result), Result);
+        ObserveStep('refresh', TryStep251(P, Result), Result);
+        ObserveStep('part-editable#2', TryStep400(P, Result), Result);
+        P.Close();
+        ObserveEnd();
+        Observer.Expect('open', 'ok ');
+        Observer.Expect('log-open', 'NEW(H1 0) AGCR(H1 0)');
+        Observer.Expect('part-editable', 'ok No');
+        Observer.Expect('log-part-editable', '');
+        Observer.Expect('refresh', 'ok ');
+        Observer.Expect('log-refresh', 'NEW(H1 0) AGCR(H1 0)');
+        Observer.Expect('part-editable#2', 'ok No');
+        Observer.Expect('log-part-editable#2', '');
+        Observer.Expect('log-close', '');
+        Observer.Expect('stored', 'H1:note 1:K1;');
         Observer.Verify();
     end;
 }
