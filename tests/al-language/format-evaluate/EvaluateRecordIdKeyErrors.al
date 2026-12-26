@@ -768,7 +768,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92051', 'ERK Integer Text', '5,A');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Integer Text: 5,A||');
+        O.Expect('num stmt', 'ok|ERK Integer Text: 5,A');
+        O.Expect('name used', 'Yes|ERK Integer Text: 5,A||');
+        O.Expect('name stmt', 'ok|ERK Integer Text: 5,A');
+        O.Expect('num 0', 'Yes|ERK Integer Text: 5,A||');
+        O.Expect('num 9', 'Yes|ERK Integer Text: 5,A||');
+        O.Expect('name 0', 'Yes|ERK Integer Text: 5,A||');
+        O.Expect('name 9', 'Yes|ERK Integer Text: 5,A||');
+        O.Verify();
     end;
 
     [Test]
@@ -779,7 +787,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92051', 'ERK Integer Text', '5,ab');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Integer Text: 5,ab||');
+        O.Expect('num stmt', 'ok|ERK Integer Text: 5,ab');
+        O.Expect('name used', 'Yes|ERK Integer Text: 5,ab||');
+        O.Expect('name stmt', 'ok|ERK Integer Text: 5,ab');
+        O.Expect('num 0', 'Yes|ERK Integer Text: 5,ab||');
+        O.Expect('num 9', 'Yes|ERK Integer Text: 5,ab||');
+        O.Expect('name 0', 'Yes|ERK Integer Text: 5,ab||');
+        O.Expect('name 9', 'Yes|ERK Integer Text: 5,ab||');
+        O.Verify();
     end;
 
     [Test]
@@ -790,7 +806,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92051', 'ERK Integer Text', '5');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Integer Text: 5||');
+        O.Expect('num stmt', 'ok|ERK Integer Text: 5');
+        O.Expect('name used', 'Yes|ERK Integer Text: 5||');
+        O.Expect('name stmt', 'ok|ERK Integer Text: 5');
+        O.Expect('num 0', 'Yes|ERK Integer Text: 5||');
+        O.Expect('num 9', 'Yes|ERK Integer Text: 5||');
+        O.Expect('name 0', 'Yes|ERK Integer Text: 5||');
+        O.Expect('name 9', 'Yes|ERK Integer Text: 5||');
+        O.Verify();
     end;
 
     [Test]
@@ -801,7 +825,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92051', 'ERK Integer Text', '5,');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Integer Text: 5||');
+        O.Expect('num stmt', 'ok|ERK Integer Text: 5');
+        O.Expect('name used', 'Yes|ERK Integer Text: 5||');
+        O.Expect('name stmt', 'ok|ERK Integer Text: 5');
+        O.Expect('num 0', 'Yes|ERK Integer Text: 5||');
+        O.Expect('num 9', 'Yes|ERK Integer Text: 5||');
+        O.Expect('name 0', 'Yes|ERK Integer Text: 5||');
+        O.Expect('name 9', 'Yes|ERK Integer Text: 5||');
+        O.Verify();
     end;
 
     [Test]
@@ -812,7 +844,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92051', 'ERK Integer Text', ',A');
-        O.Finish();
+        O.Expect('num used', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Expect('num stmt', 'err:Evaluate|The value "" can''t be evaluated into type Integer.|0');
+        O.Expect('name used', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Expect('name stmt', 'err:Evaluate|The value "" can''t be evaluated into type Integer.|0');
+        O.Expect('num 0', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Expect('num 9', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Expect('name 0', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Expect('name 9', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Verify();
     end;
 
     [Test]
@@ -823,7 +863,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92051', 'ERK Integer Text', ',');
-        O.Finish();
+        O.Expect('num used', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Expect('num stmt', 'err:Evaluate|The value "" can''t be evaluated into type Integer.|0');
+        O.Expect('name used', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Expect('name stmt', 'err:Evaluate|The value "" can''t be evaluated into type Integer.|0');
+        O.Expect('num 0', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Expect('num 9', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Expect('name 0', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Expect('name 9', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Verify();
     end;
 
     [Test]
@@ -834,7 +882,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92051', 'ERK Integer Text', '5,""');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Integer Text: 5,""||');
+        O.Expect('num stmt', 'ok|ERK Integer Text: 5,""');
+        O.Expect('name used', 'Yes|ERK Integer Text: 5,""||');
+        O.Expect('name stmt', 'ok|ERK Integer Text: 5,""');
+        O.Expect('num 0', 'Yes|ERK Integer Text: 5,""||');
+        O.Expect('num 9', 'Yes|ERK Integer Text: 5,""||');
+        O.Expect('name 0', 'Yes|ERK Integer Text: 5,""||');
+        O.Expect('name 9', 'Yes|ERK Integer Text: 5,""||');
+        O.Verify();
     end;
 
     [Test]
@@ -845,7 +901,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92051', 'ERK Integer Text', '5," "');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Integer Text: 5," "||');
+        O.Expect('num stmt', 'ok|ERK Integer Text: 5," "');
+        O.Expect('name used', 'Yes|ERK Integer Text: 5," "||');
+        O.Expect('name stmt', 'ok|ERK Integer Text: 5," "');
+        O.Expect('num 0', 'Yes|ERK Integer Text: 5," "||');
+        O.Expect('num 9', 'Yes|ERK Integer Text: 5," "||');
+        O.Expect('name 0', 'Yes|ERK Integer Text: 5," "||');
+        O.Expect('name 9', 'Yes|ERK Integer Text: 5," "||');
+        O.Verify();
     end;
 
     [Test]
@@ -856,7 +920,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92051', 'ERK Integer Text', '5,"A,B"');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Integer Text: 5,"A,B"||');
+        O.Expect('num stmt', 'ok|ERK Integer Text: 5,"A,B"');
+        O.Expect('name used', 'Yes|ERK Integer Text: 5,"A,B"||');
+        O.Expect('name stmt', 'ok|ERK Integer Text: 5,"A,B"');
+        O.Expect('num 0', 'Yes|ERK Integer Text: 5,"A,B"||');
+        O.Expect('num 9', 'Yes|ERK Integer Text: 5,"A,B"||');
+        O.Expect('name 0', 'Yes|ERK Integer Text: 5,"A,B"||');
+        O.Expect('name 9', 'Yes|ERK Integer Text: 5,"A,B"||');
+        O.Verify();
     end;
 
     [Test]
@@ -867,7 +939,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92051', 'ERK Integer Text', '5,"A');
-        O.Finish();
+        O.Expect('num used', 'No||Evaluate|The value "92051: 5,"A" can''t be evaluated into type RecordID.');
+        O.Expect('num stmt', 'err:Evaluate|The value "92051: 5,"A" can''t be evaluated into type RecordID.|0');
+        O.Expect('name used', 'No||Evaluate|The value "ERK Integer Text: 5,"A" can''t be evaluated into type RecordID.');
+        O.Expect('name stmt', 'err:Evaluate|The value "ERK Integer Text: 5,"A" can''t be evaluated into type RecordID.|0');
+        O.Expect('num 0', 'No||Evaluate|The value "92051: 5,"A" can''t be evaluated into type RecordID.');
+        O.Expect('num 9', 'No||Evaluate|The value "92051: 5,"A" can''t be evaluated into type RecordID.');
+        O.Expect('name 0', 'No||Evaluate|The value "ERK Integer Text: 5,"A" can''t be evaluated into type RecordID.');
+        O.Expect('name 9', 'No||Evaluate|The value "ERK Integer Text: 5,"A" can''t be evaluated into type RecordID.');
+        O.Verify();
     end;
 
     [Test]
@@ -878,7 +958,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92051', 'ERK Integer Text', '5,"A"x');
-        O.Finish();
+        O.Expect('num used', 'No||Evaluate|The value "92051: 5,"A"x" can''t be evaluated into type RecordID.');
+        O.Expect('num stmt', 'err:Evaluate|The value "92051: 5,"A"x" can''t be evaluated into type RecordID.|0');
+        O.Expect('name used', 'No||Evaluate|The value "ERK Integer Text: 5,"A"x" can''t be evaluated into type RecordID.');
+        O.Expect('name stmt', 'err:Evaluate|The value "ERK Integer Text: 5,"A"x" can''t be evaluated into type RecordID.|0');
+        O.Expect('num 0', 'No||Evaluate|The value "92051: 5,"A"x" can''t be evaluated into type RecordID.');
+        O.Expect('num 9', 'No||Evaluate|The value "92051: 5,"A"x" can''t be evaluated into type RecordID.');
+        O.Expect('name 0', 'No||Evaluate|The value "ERK Integer Text: 5,"A"x" can''t be evaluated into type RecordID.');
+        O.Expect('name 9', 'No||Evaluate|The value "ERK Integer Text: 5,"A"x" can''t be evaluated into type RecordID.');
+        O.Verify();
     end;
 
     [Test]
@@ -889,7 +977,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92051', 'ERK Integer Text', 'abc,A');
-        O.Finish();
+        O.Expect('num used', 'No||Evaluate|The value "abc" can''t be evaluated into type Integer.');
+        O.Expect('num stmt', 'err:Evaluate|The value "abc" can''t be evaluated into type Integer.|0');
+        O.Expect('name used', 'No||Evaluate|The value "abc" can''t be evaluated into type Integer.');
+        O.Expect('name stmt', 'err:Evaluate|The value "abc" can''t be evaluated into type Integer.|0');
+        O.Expect('num 0', 'No||Evaluate|The value "abc" can''t be evaluated into type Integer.');
+        O.Expect('num 9', 'No||Evaluate|The value "abc" can''t be evaluated into type Integer.');
+        O.Expect('name 0', 'No||Evaluate|The value "abc" can''t be evaluated into type Integer.');
+        O.Expect('name 9', 'No||Evaluate|The value "abc" can''t be evaluated into type Integer.');
+        O.Verify();
     end;
 
     [Test]
@@ -900,7 +996,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92051', 'ERK Integer Text', '5,A,B');
-        O.Finish();
+        O.Expect('num used', 'No||Evaluate|The value "92051: 5,A,B" can''t be evaluated into type RecordID.');
+        O.Expect('num stmt', 'err:Evaluate|The value "92051: 5,A,B" can''t be evaluated into type RecordID.|0');
+        O.Expect('name used', 'No||Evaluate|The value "ERK Integer Text: 5,A,B" can''t be evaluated into type RecordID.');
+        O.Expect('name stmt', 'err:Evaluate|The value "ERK Integer Text: 5,A,B" can''t be evaluated into type RecordID.|0');
+        O.Expect('num 0', 'No||Evaluate|The value "92051: 5,A,B" can''t be evaluated into type RecordID.');
+        O.Expect('num 9', 'No||Evaluate|The value "92051: 5,A,B" can''t be evaluated into type RecordID.');
+        O.Expect('name 0', 'No||Evaluate|The value "ERK Integer Text: 5,A,B" can''t be evaluated into type RecordID.');
+        O.Expect('name 9', 'No||Evaluate|The value "ERK Integer Text: 5,A,B" can''t be evaluated into type RecordID.');
+        O.Verify();
     end;
 
     [Test]
@@ -911,7 +1015,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92051', 'ERK Integer Text', '5,A,');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Integer Text: 5,A||');
+        O.Expect('num stmt', 'ok|ERK Integer Text: 5,A');
+        O.Expect('name used', 'Yes|ERK Integer Text: 5,A||');
+        O.Expect('name stmt', 'ok|ERK Integer Text: 5,A');
+        O.Expect('num 0', 'Yes|ERK Integer Text: 5,A||');
+        O.Expect('num 9', 'Yes|ERK Integer Text: 5,A||');
+        O.Expect('name 0', 'Yes|ERK Integer Text: 5,A||');
+        O.Expect('name 9', 'Yes|ERK Integer Text: 5,A||');
+        O.Verify();
     end;
 
     [Test]
@@ -922,7 +1034,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92051', 'ERK Integer Text', '5, A');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Integer Text: 5,A||');
+        O.Expect('num stmt', 'ok|ERK Integer Text: 5,A');
+        O.Expect('name used', 'Yes|ERK Integer Text: 5,A||');
+        O.Expect('name stmt', 'ok|ERK Integer Text: 5,A');
+        O.Expect('num 0', 'Yes|ERK Integer Text: 5,A||');
+        O.Expect('num 9', 'Yes|ERK Integer Text: 5,A||');
+        O.Expect('name 0', 'Yes|ERK Integer Text: 5,A||');
+        O.Expect('name 9', 'Yes|ERK Integer Text: 5,A||');
+        O.Verify();
     end;
 
     [Test]
@@ -933,7 +1053,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92051', 'ERK Integer Text', '5 ,A');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Integer Text: 5,A||');
+        O.Expect('num stmt', 'ok|ERK Integer Text: 5,A');
+        O.Expect('name used', 'Yes|ERK Integer Text: 5,A||');
+        O.Expect('name stmt', 'ok|ERK Integer Text: 5,A');
+        O.Expect('num 0', 'Yes|ERK Integer Text: 5,A||');
+        O.Expect('num 9', 'Yes|ERK Integer Text: 5,A||');
+        O.Expect('name 0', 'Yes|ERK Integer Text: 5,A||');
+        O.Expect('name 9', 'Yes|ERK Integer Text: 5,A||');
+        O.Verify();
     end;
 
     [Test]
@@ -944,7 +1072,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92051', 'ERK Integer Text', ' ,A');
-        O.Finish();
+        O.Expect('num used', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Expect('num stmt', 'err:Evaluate|The value "" can''t be evaluated into type Integer.|0');
+        O.Expect('name used', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Expect('name stmt', 'err:Evaluate|The value "" can''t be evaluated into type Integer.|0');
+        O.Expect('num 0', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Expect('num 9', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Expect('name 0', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Expect('name 9', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Verify();
     end;
 
     [Test]
@@ -955,7 +1091,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92051', 'ERK Integer Text', '5, ');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Integer Text: 5,""||');
+        O.Expect('num stmt', 'ok|ERK Integer Text: 5,""');
+        O.Expect('name used', 'Yes|ERK Integer Text: 5,""||');
+        O.Expect('name stmt', 'ok|ERK Integer Text: 5,""');
+        O.Expect('num 0', 'Yes|ERK Integer Text: 5,""||');
+        O.Expect('num 9', 'Yes|ERK Integer Text: 5,""||');
+        O.Expect('name 0', 'Yes|ERK Integer Text: 5,""||');
+        O.Expect('name 9', 'Yes|ERK Integer Text: 5,""||');
+        O.Verify();
     end;
 
     [Test]
@@ -966,7 +1110,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92051', 'ERK Integer Text', '5,"A" ');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Integer Text: 5,A||');
+        O.Expect('num stmt', 'ok|ERK Integer Text: 5,A');
+        O.Expect('name used', 'Yes|ERK Integer Text: 5,A||');
+        O.Expect('name stmt', 'ok|ERK Integer Text: 5,A');
+        O.Expect('num 0', 'Yes|ERK Integer Text: 5,A||');
+        O.Expect('num 9', 'Yes|ERK Integer Text: 5,A||');
+        O.Expect('name 0', 'Yes|ERK Integer Text: 5,A||');
+        O.Expect('name 9', 'Yes|ERK Integer Text: 5,A||');
+        O.Verify();
     end;
 
     [Test]
@@ -977,7 +1129,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92051', 'ERK Integer Text', '5,ABCDEFGHIJKLMNOPQRSTU');
-        O.Finish();
+        O.Expect('num used', 'No||StringLengthExceeded|The length of the string is 21, but it must be less than or equal to 20 characters. Value: ABCDEFGHIJKLMNOPQRSTU');
+        O.Expect('num stmt', 'err:StringLengthExceeded|The length of the string is 21, but it must be less than or equal to 20 characters. Value: ABCDEFGHIJKLMNOPQRSTU|0');
+        O.Expect('name used', 'No||StringLengthExceeded|The length of the string is 21, but it must be less than or equal to 20 characters. Value: ABCDEFGHIJKLMNOPQRSTU');
+        O.Expect('name stmt', 'err:StringLengthExceeded|The length of the string is 21, but it must be less than or equal to 20 characters. Value: ABCDEFGHIJKLMNOPQRSTU|0');
+        O.Expect('num 0', 'No||StringLengthExceeded|The length of the string is 21, but it must be less than or equal to 20 characters. Value: ABCDEFGHIJKLMNOPQRSTU');
+        O.Expect('num 9', 'No||StringLengthExceeded|The length of the string is 21, but it must be less than or equal to 20 characters. Value: ABCDEFGHIJKLMNOPQRSTU');
+        O.Expect('name 0', 'No||StringLengthExceeded|The length of the string is 21, but it must be less than or equal to 20 characters. Value: ABCDEFGHIJKLMNOPQRSTU');
+        O.Expect('name 9', 'No||StringLengthExceeded|The length of the string is 21, but it must be less than or equal to 20 characters. Value: ABCDEFGHIJKLMNOPQRSTU');
+        O.Verify();
     end;
 
     [Test]
@@ -988,7 +1148,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92053', 'ERK Text Integer', 'Ab,5');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Text Integer: Ab,5||');
+        O.Expect('num stmt', 'ok|ERK Text Integer: Ab,5');
+        O.Expect('name used', 'Yes|ERK Text Integer: Ab,5||');
+        O.Expect('name stmt', 'ok|ERK Text Integer: Ab,5');
+        O.Expect('num 0', 'Yes|ERK Text Integer: Ab,5||');
+        O.Expect('num 9', 'Yes|ERK Text Integer: Ab,5||');
+        O.Expect('name 0', 'Yes|ERK Text Integer: Ab,5||');
+        O.Expect('name 9', 'Yes|ERK Text Integer: Ab,5||');
+        O.Verify();
     end;
 
     [Test]
@@ -999,7 +1167,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92053', 'ERK Text Integer', 'Ab');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Text Integer: Ab||');
+        O.Expect('num stmt', 'ok|ERK Text Integer: Ab');
+        O.Expect('name used', 'Yes|ERK Text Integer: Ab||');
+        O.Expect('name stmt', 'ok|ERK Text Integer: Ab');
+        O.Expect('num 0', 'Yes|ERK Text Integer: Ab||');
+        O.Expect('num 9', 'Yes|ERK Text Integer: Ab||');
+        O.Expect('name 0', 'Yes|ERK Text Integer: Ab||');
+        O.Expect('name 9', 'Yes|ERK Text Integer: Ab||');
+        O.Verify();
     end;
 
     [Test]
@@ -1010,7 +1186,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92053', 'ERK Text Integer', ',5');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Text Integer: "",5||');
+        O.Expect('num stmt', 'ok|ERK Text Integer: "",5');
+        O.Expect('name used', 'Yes|ERK Text Integer: "",5||');
+        O.Expect('name stmt', 'ok|ERK Text Integer: "",5');
+        O.Expect('num 0', 'Yes|ERK Text Integer: "",5||');
+        O.Expect('num 9', 'Yes|ERK Text Integer: "",5||');
+        O.Expect('name 0', 'Yes|ERK Text Integer: "",5||');
+        O.Expect('name 9', 'Yes|ERK Text Integer: "",5||');
+        O.Verify();
     end;
 
     [Test]
@@ -1021,7 +1205,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92053', 'ERK Text Integer', 'Ab,');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Text Integer: Ab||');
+        O.Expect('num stmt', 'ok|ERK Text Integer: Ab');
+        O.Expect('name used', 'Yes|ERK Text Integer: Ab||');
+        O.Expect('name stmt', 'ok|ERK Text Integer: Ab');
+        O.Expect('num 0', 'Yes|ERK Text Integer: Ab||');
+        O.Expect('num 9', 'Yes|ERK Text Integer: Ab||');
+        O.Expect('name 0', 'Yes|ERK Text Integer: Ab||');
+        O.Expect('name 9', 'Yes|ERK Text Integer: Ab||');
+        O.Verify();
     end;
 
     [Test]
@@ -1032,7 +1224,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92053', 'ERK Text Integer', '"A,B",5');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Text Integer: "A,B",5||');
+        O.Expect('num stmt', 'ok|ERK Text Integer: "A,B",5');
+        O.Expect('name used', 'Yes|ERK Text Integer: "A,B",5||');
+        O.Expect('name stmt', 'ok|ERK Text Integer: "A,B",5');
+        O.Expect('num 0', 'Yes|ERK Text Integer: "A,B",5||');
+        O.Expect('num 9', 'Yes|ERK Text Integer: "A,B",5||');
+        O.Expect('name 0', 'Yes|ERK Text Integer: "A,B",5||');
+        O.Expect('name 9', 'Yes|ERK Text Integer: "A,B",5||');
+        O.Verify();
     end;
 
     [Test]
@@ -1043,7 +1243,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92053', 'ERK Text Integer', '"A,5');
-        O.Finish();
+        O.Expect('num used', 'No||Evaluate|The value "92053: "A,5" can''t be evaluated into type RecordID.');
+        O.Expect('num stmt', 'err:Evaluate|The value "92053: "A,5" can''t be evaluated into type RecordID.|0');
+        O.Expect('name used', 'No||Evaluate|The value "ERK Text Integer: "A,5" can''t be evaluated into type RecordID.');
+        O.Expect('name stmt', 'err:Evaluate|The value "ERK Text Integer: "A,5" can''t be evaluated into type RecordID.|0');
+        O.Expect('num 0', 'No||Evaluate|The value "92053: "A,5" can''t be evaluated into type RecordID.');
+        O.Expect('num 9', 'No||Evaluate|The value "92053: "A,5" can''t be evaluated into type RecordID.');
+        O.Expect('name 0', 'No||Evaluate|The value "ERK Text Integer: "A,5" can''t be evaluated into type RecordID.');
+        O.Expect('name 9', 'No||Evaluate|The value "ERK Text Integer: "A,5" can''t be evaluated into type RecordID.');
+        O.Verify();
     end;
 
     [Test]
@@ -1054,7 +1262,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92053', 'ERK Text Integer', '"A"x,5');
-        O.Finish();
+        O.Expect('num used', 'No||Evaluate|The value "92053: "A"x,5" can''t be evaluated into type RecordID.');
+        O.Expect('num stmt', 'err:Evaluate|The value "92053: "A"x,5" can''t be evaluated into type RecordID.|0');
+        O.Expect('name used', 'No||Evaluate|The value "ERK Text Integer: "A"x,5" can''t be evaluated into type RecordID.');
+        O.Expect('name stmt', 'err:Evaluate|The value "ERK Text Integer: "A"x,5" can''t be evaluated into type RecordID.|0');
+        O.Expect('num 0', 'No||Evaluate|The value "92053: "A"x,5" can''t be evaluated into type RecordID.');
+        O.Expect('num 9', 'No||Evaluate|The value "92053: "A"x,5" can''t be evaluated into type RecordID.');
+        O.Expect('name 0', 'No||Evaluate|The value "ERK Text Integer: "A"x,5" can''t be evaluated into type RecordID.');
+        O.Expect('name 9', 'No||Evaluate|The value "ERK Text Integer: "A"x,5" can''t be evaluated into type RecordID.');
+        O.Verify();
     end;
 
     [Test]
@@ -1065,7 +1281,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92053', 'ERK Text Integer', 'A,abc');
-        O.Finish();
+        O.Expect('num used', 'No||Evaluate|The value "abc" can''t be evaluated into type Integer.');
+        O.Expect('num stmt', 'err:Evaluate|The value "abc" can''t be evaluated into type Integer.|0');
+        O.Expect('name used', 'No||Evaluate|The value "abc" can''t be evaluated into type Integer.');
+        O.Expect('name stmt', 'err:Evaluate|The value "abc" can''t be evaluated into type Integer.|0');
+        O.Expect('num 0', 'No||Evaluate|The value "abc" can''t be evaluated into type Integer.');
+        O.Expect('num 9', 'No||Evaluate|The value "abc" can''t be evaluated into type Integer.');
+        O.Expect('name 0', 'No||Evaluate|The value "abc" can''t be evaluated into type Integer.');
+        O.Expect('name 9', 'No||Evaluate|The value "abc" can''t be evaluated into type Integer.');
+        O.Verify();
     end;
 
     [Test]
@@ -1076,7 +1300,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92053', 'ERK Text Integer', 'A,5,6');
-        O.Finish();
+        O.Expect('num used', 'No||Evaluate|The value "92053: A,5,6" can''t be evaluated into type RecordID.');
+        O.Expect('num stmt', 'err:Evaluate|The value "92053: A,5,6" can''t be evaluated into type RecordID.|0');
+        O.Expect('name used', 'No||Evaluate|The value "ERK Text Integer: A,5,6" can''t be evaluated into type RecordID.');
+        O.Expect('name stmt', 'err:Evaluate|The value "ERK Text Integer: A,5,6" can''t be evaluated into type RecordID.|0');
+        O.Expect('num 0', 'No||Evaluate|The value "92053: A,5,6" can''t be evaluated into type RecordID.');
+        O.Expect('num 9', 'No||Evaluate|The value "92053: A,5,6" can''t be evaluated into type RecordID.');
+        O.Expect('name 0', 'No||Evaluate|The value "ERK Text Integer: A,5,6" can''t be evaluated into type RecordID.');
+        O.Expect('name 9', 'No||Evaluate|The value "ERK Text Integer: A,5,6" can''t be evaluated into type RecordID.');
+        O.Verify();
     end;
 
     [Test]
@@ -1087,7 +1319,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92053', 'ERK Text Integer', ' Ab ,5');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Text Integer: Ab,5||');
+        O.Expect('num stmt', 'ok|ERK Text Integer: Ab,5');
+        O.Expect('name used', 'Yes|ERK Text Integer: Ab,5||');
+        O.Expect('name stmt', 'ok|ERK Text Integer: Ab,5');
+        O.Expect('num 0', 'Yes|ERK Text Integer: Ab,5||');
+        O.Expect('num 9', 'Yes|ERK Text Integer: Ab,5||');
+        O.Expect('name 0', 'Yes|ERK Text Integer: Ab,5||');
+        O.Expect('name 9', 'Yes|ERK Text Integer: Ab,5||');
+        O.Verify();
     end;
 
     [Test]
@@ -1098,7 +1338,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92053', 'ERK Text Integer', ' ,5');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Text Integer: "",5||');
+        O.Expect('num stmt', 'ok|ERK Text Integer: "",5');
+        O.Expect('name used', 'Yes|ERK Text Integer: "",5||');
+        O.Expect('name stmt', 'ok|ERK Text Integer: "",5');
+        O.Expect('num 0', 'Yes|ERK Text Integer: "",5||');
+        O.Expect('num 9', 'Yes|ERK Text Integer: "",5||');
+        O.Expect('name 0', 'Yes|ERK Text Integer: "",5||');
+        O.Expect('name 9', 'Yes|ERK Text Integer: "",5||');
+        O.Verify();
     end;
 
     [Test]
@@ -1109,7 +1357,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92053', 'ERK Text Integer', 'Ab, ');
-        O.Finish();
+        O.Expect('num used', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Expect('num stmt', 'err:Evaluate|The value "" can''t be evaluated into type Integer.|0');
+        O.Expect('name used', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Expect('name stmt', 'err:Evaluate|The value "" can''t be evaluated into type Integer.|0');
+        O.Expect('num 0', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Expect('num 9', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Expect('name 0', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Expect('name 9', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Verify();
     end;
 
     [Test]
@@ -1120,7 +1376,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92053', 'ERK Text Integer', 'ABCDEFGHIJKLMNOPQRSTU,5');
-        O.Finish();
+        O.Expect('num used', 'No||StringLengthExceeded|The length of the string is 21, but it must be less than or equal to 20 characters. Value: ABCDEFGHIJKLMNOPQRSTU');
+        O.Expect('num stmt', 'err:StringLengthExceeded|The length of the string is 21, but it must be less than or equal to 20 characters. Value: ABCDEFGHIJKLMNOPQRSTU|0');
+        O.Expect('name used', 'No||StringLengthExceeded|The length of the string is 21, but it must be less than or equal to 20 characters. Value: ABCDEFGHIJKLMNOPQRSTU');
+        O.Expect('name stmt', 'err:StringLengthExceeded|The length of the string is 21, but it must be less than or equal to 20 characters. Value: ABCDEFGHIJKLMNOPQRSTU|0');
+        O.Expect('num 0', 'No||StringLengthExceeded|The length of the string is 21, but it must be less than or equal to 20 characters. Value: ABCDEFGHIJKLMNOPQRSTU');
+        O.Expect('num 9', 'No||StringLengthExceeded|The length of the string is 21, but it must be less than or equal to 20 characters. Value: ABCDEFGHIJKLMNOPQRSTU');
+        O.Expect('name 0', 'No||StringLengthExceeded|The length of the string is 21, but it must be less than or equal to 20 characters. Value: ABCDEFGHIJKLMNOPQRSTU');
+        O.Expect('name 9', 'No||StringLengthExceeded|The length of the string is 21, but it must be less than or equal to 20 characters. Value: ABCDEFGHIJKLMNOPQRSTU');
+        O.Verify();
     end;
 
     [Test]
@@ -1131,7 +1395,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92055', 'ERK Code Code Code', 'A,b,C');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Code Code Code: A,B,C||');
+        O.Expect('num stmt', 'ok|ERK Code Code Code: A,B,C');
+        O.Expect('name used', 'Yes|ERK Code Code Code: A,B,C||');
+        O.Expect('name stmt', 'ok|ERK Code Code Code: A,B,C');
+        O.Expect('num 0', 'Yes|ERK Code Code Code: A,B,C||');
+        O.Expect('num 9', 'Yes|ERK Code Code Code: A,B,C||');
+        O.Expect('name 0', 'Yes|ERK Code Code Code: A,B,C||');
+        O.Expect('name 9', 'Yes|ERK Code Code Code: A,B,C||');
+        O.Verify();
     end;
 
     [Test]
@@ -1142,7 +1414,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92055', 'ERK Code Code Code', 'A,B');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Code Code Code: A,B||');
+        O.Expect('num stmt', 'ok|ERK Code Code Code: A,B');
+        O.Expect('name used', 'Yes|ERK Code Code Code: A,B||');
+        O.Expect('name stmt', 'ok|ERK Code Code Code: A,B');
+        O.Expect('num 0', 'Yes|ERK Code Code Code: A,B||');
+        O.Expect('num 9', 'Yes|ERK Code Code Code: A,B||');
+        O.Expect('name 0', 'Yes|ERK Code Code Code: A,B||');
+        O.Expect('name 9', 'Yes|ERK Code Code Code: A,B||');
+        O.Verify();
     end;
 
     [Test]
@@ -1153,7 +1433,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92055', 'ERK Code Code Code', 'A');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Code Code Code: A||');
+        O.Expect('num stmt', 'ok|ERK Code Code Code: A');
+        O.Expect('name used', 'Yes|ERK Code Code Code: A||');
+        O.Expect('name stmt', 'ok|ERK Code Code Code: A');
+        O.Expect('num 0', 'Yes|ERK Code Code Code: A||');
+        O.Expect('num 9', 'Yes|ERK Code Code Code: A||');
+        O.Expect('name 0', 'Yes|ERK Code Code Code: A||');
+        O.Expect('name 9', 'Yes|ERK Code Code Code: A||');
+        O.Verify();
     end;
 
     [Test]
@@ -1164,7 +1452,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92055', 'ERK Code Code Code', ',B,C');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Code Code Code: "",B,C||');
+        O.Expect('num stmt', 'ok|ERK Code Code Code: "",B,C');
+        O.Expect('name used', 'Yes|ERK Code Code Code: "",B,C||');
+        O.Expect('name stmt', 'ok|ERK Code Code Code: "",B,C');
+        O.Expect('num 0', 'Yes|ERK Code Code Code: "",B,C||');
+        O.Expect('num 9', 'Yes|ERK Code Code Code: "",B,C||');
+        O.Expect('name 0', 'Yes|ERK Code Code Code: "",B,C||');
+        O.Expect('name 9', 'Yes|ERK Code Code Code: "",B,C||');
+        O.Verify();
     end;
 
     [Test]
@@ -1175,7 +1471,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92055', 'ERK Code Code Code', 'A,,C');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Code Code Code: A,"",C||');
+        O.Expect('num stmt', 'ok|ERK Code Code Code: A,"",C');
+        O.Expect('name used', 'Yes|ERK Code Code Code: A,"",C||');
+        O.Expect('name stmt', 'ok|ERK Code Code Code: A,"",C');
+        O.Expect('num 0', 'Yes|ERK Code Code Code: A,"",C||');
+        O.Expect('num 9', 'Yes|ERK Code Code Code: A,"",C||');
+        O.Expect('name 0', 'Yes|ERK Code Code Code: A,"",C||');
+        O.Expect('name 9', 'Yes|ERK Code Code Code: A,"",C||');
+        O.Verify();
     end;
 
     [Test]
@@ -1186,7 +1490,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92055', 'ERK Code Code Code', 'A,B,');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Code Code Code: A,B||');
+        O.Expect('num stmt', 'ok|ERK Code Code Code: A,B');
+        O.Expect('name used', 'Yes|ERK Code Code Code: A,B||');
+        O.Expect('name stmt', 'ok|ERK Code Code Code: A,B');
+        O.Expect('num 0', 'Yes|ERK Code Code Code: A,B||');
+        O.Expect('num 9', 'Yes|ERK Code Code Code: A,B||');
+        O.Expect('name 0', 'Yes|ERK Code Code Code: A,B||');
+        O.Expect('name 9', 'Yes|ERK Code Code Code: A,B||');
+        O.Verify();
     end;
 
     [Test]
@@ -1197,7 +1509,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92055', 'ERK Code Code Code', 'A,,');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Code Code Code: A,""||');
+        O.Expect('num stmt', 'ok|ERK Code Code Code: A,""');
+        O.Expect('name used', 'Yes|ERK Code Code Code: A,""||');
+        O.Expect('name stmt', 'ok|ERK Code Code Code: A,""');
+        O.Expect('num 0', 'Yes|ERK Code Code Code: A,""||');
+        O.Expect('num 9', 'Yes|ERK Code Code Code: A,""||');
+        O.Expect('name 0', 'Yes|ERK Code Code Code: A,""||');
+        O.Expect('name 9', 'Yes|ERK Code Code Code: A,""||');
+        O.Verify();
     end;
 
     [Test]
@@ -1208,7 +1528,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92055', 'ERK Code Code Code', ',,');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Code Code Code: "",""||');
+        O.Expect('num stmt', 'ok|ERK Code Code Code: "",""');
+        O.Expect('name used', 'Yes|ERK Code Code Code: "",""||');
+        O.Expect('name stmt', 'ok|ERK Code Code Code: "",""');
+        O.Expect('num 0', 'Yes|ERK Code Code Code: "",""||');
+        O.Expect('num 9', 'Yes|ERK Code Code Code: "",""||');
+        O.Expect('name 0', 'Yes|ERK Code Code Code: "",""||');
+        O.Expect('name 9', 'Yes|ERK Code Code Code: "",""||');
+        O.Verify();
     end;
 
     [Test]
@@ -1219,7 +1547,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92055', 'ERK Code Code Code', '"",B,C');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Code Code Code: "",B,C||');
+        O.Expect('num stmt', 'ok|ERK Code Code Code: "",B,C');
+        O.Expect('name used', 'Yes|ERK Code Code Code: "",B,C||');
+        O.Expect('name stmt', 'ok|ERK Code Code Code: "",B,C');
+        O.Expect('num 0', 'Yes|ERK Code Code Code: "",B,C||');
+        O.Expect('num 9', 'Yes|ERK Code Code Code: "",B,C||');
+        O.Expect('name 0', 'Yes|ERK Code Code Code: "",B,C||');
+        O.Expect('name 9', 'Yes|ERK Code Code Code: "",B,C||');
+        O.Verify();
     end;
 
     [Test]
@@ -1230,7 +1566,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92055', 'ERK Code Code Code', 'A,B,""');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Code Code Code: A,B,""||');
+        O.Expect('num stmt', 'ok|ERK Code Code Code: A,B,""');
+        O.Expect('name used', 'Yes|ERK Code Code Code: A,B,""||');
+        O.Expect('name stmt', 'ok|ERK Code Code Code: A,B,""');
+        O.Expect('num 0', 'Yes|ERK Code Code Code: A,B,""||');
+        O.Expect('num 9', 'Yes|ERK Code Code Code: A,B,""||');
+        O.Expect('name 0', 'Yes|ERK Code Code Code: A,B,""||');
+        O.Expect('name 9', 'Yes|ERK Code Code Code: A,B,""||');
+        O.Verify();
     end;
 
     [Test]
@@ -1241,7 +1585,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92055', 'ERK Code Code Code', 'A,"B,C');
-        O.Finish();
+        O.Expect('num used', 'No||Evaluate|The value "92055: A,"B,C" can''t be evaluated into type RecordID.');
+        O.Expect('num stmt', 'err:Evaluate|The value "92055: A,"B,C" can''t be evaluated into type RecordID.|0');
+        O.Expect('name used', 'No||Evaluate|The value "ERK Code Code Code: A,"B,C" can''t be evaluated into type RecordID.');
+        O.Expect('name stmt', 'err:Evaluate|The value "ERK Code Code Code: A,"B,C" can''t be evaluated into type RecordID.|0');
+        O.Expect('num 0', 'No||Evaluate|The value "92055: A,"B,C" can''t be evaluated into type RecordID.');
+        O.Expect('num 9', 'No||Evaluate|The value "92055: A,"B,C" can''t be evaluated into type RecordID.');
+        O.Expect('name 0', 'No||Evaluate|The value "ERK Code Code Code: A,"B,C" can''t be evaluated into type RecordID.');
+        O.Expect('name 9', 'No||Evaluate|The value "ERK Code Code Code: A,"B,C" can''t be evaluated into type RecordID.');
+        O.Verify();
     end;
 
     [Test]
@@ -1252,7 +1604,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92055', 'ERK Code Code Code', 'A,"B"x,C');
-        O.Finish();
+        O.Expect('num used', 'No||Evaluate|The value "92055: A,"B"x,C" can''t be evaluated into type RecordID.');
+        O.Expect('num stmt', 'err:Evaluate|The value "92055: A,"B"x,C" can''t be evaluated into type RecordID.|0');
+        O.Expect('name used', 'No||Evaluate|The value "ERK Code Code Code: A,"B"x,C" can''t be evaluated into type RecordID.');
+        O.Expect('name stmt', 'err:Evaluate|The value "ERK Code Code Code: A,"B"x,C" can''t be evaluated into type RecordID.|0');
+        O.Expect('num 0', 'No||Evaluate|The value "92055: A,"B"x,C" can''t be evaluated into type RecordID.');
+        O.Expect('num 9', 'No||Evaluate|The value "92055: A,"B"x,C" can''t be evaluated into type RecordID.');
+        O.Expect('name 0', 'No||Evaluate|The value "ERK Code Code Code: A,"B"x,C" can''t be evaluated into type RecordID.');
+        O.Expect('name 9', 'No||Evaluate|The value "ERK Code Code Code: A,"B"x,C" can''t be evaluated into type RecordID.');
+        O.Verify();
     end;
 
     [Test]
@@ -1263,7 +1623,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92055', 'ERK Code Code Code', 'A,B,C,D');
-        O.Finish();
+        O.Expect('num used', 'No||Evaluate|The value "92055: A,B,C,D" can''t be evaluated into type RecordID.');
+        O.Expect('num stmt', 'err:Evaluate|The value "92055: A,B,C,D" can''t be evaluated into type RecordID.|0');
+        O.Expect('name used', 'No||Evaluate|The value "ERK Code Code Code: A,B,C,D" can''t be evaluated into type RecordID.');
+        O.Expect('name stmt', 'err:Evaluate|The value "ERK Code Code Code: A,B,C,D" can''t be evaluated into type RecordID.|0');
+        O.Expect('num 0', 'No||Evaluate|The value "92055: A,B,C,D" can''t be evaluated into type RecordID.');
+        O.Expect('num 9', 'No||Evaluate|The value "92055: A,B,C,D" can''t be evaluated into type RecordID.');
+        O.Expect('name 0', 'No||Evaluate|The value "ERK Code Code Code: A,B,C,D" can''t be evaluated into type RecordID.');
+        O.Expect('name 9', 'No||Evaluate|The value "ERK Code Code Code: A,B,C,D" can''t be evaluated into type RecordID.');
+        O.Verify();
     end;
 
     [Test]
@@ -1274,7 +1642,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92055', 'ERK Code Code Code', ' A , B , C ');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Code Code Code: A,B,C||');
+        O.Expect('num stmt', 'ok|ERK Code Code Code: A,B,C');
+        O.Expect('name used', 'Yes|ERK Code Code Code: A,B,C||');
+        O.Expect('name stmt', 'ok|ERK Code Code Code: A,B,C');
+        O.Expect('num 0', 'Yes|ERK Code Code Code: A,B,C||');
+        O.Expect('num 9', 'Yes|ERK Code Code Code: A,B,C||');
+        O.Expect('name 0', 'Yes|ERK Code Code Code: A,B,C||');
+        O.Expect('name 9', 'Yes|ERK Code Code Code: A,B,C||');
+        O.Verify();
     end;
 
     [Test]
@@ -1285,7 +1661,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92055', 'ERK Code Code Code', 'A, ,C');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Code Code Code: A,"",C||');
+        O.Expect('num stmt', 'ok|ERK Code Code Code: A,"",C');
+        O.Expect('name used', 'Yes|ERK Code Code Code: A,"",C||');
+        O.Expect('name stmt', 'ok|ERK Code Code Code: A,"",C');
+        O.Expect('num 0', 'Yes|ERK Code Code Code: A,"",C||');
+        O.Expect('num 9', 'Yes|ERK Code Code Code: A,"",C||');
+        O.Expect('name 0', 'Yes|ERK Code Code Code: A,"",C||');
+        O.Expect('name 9', 'Yes|ERK Code Code Code: A,"",C||');
+        O.Verify();
     end;
 
     [Test]
@@ -1296,7 +1680,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92055', 'ERK Code Code Code', 'A,B, ');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Code Code Code: A,B,""||');
+        O.Expect('num stmt', 'ok|ERK Code Code Code: A,B,""');
+        O.Expect('name used', 'Yes|ERK Code Code Code: A,B,""||');
+        O.Expect('name stmt', 'ok|ERK Code Code Code: A,B,""');
+        O.Expect('num 0', 'Yes|ERK Code Code Code: A,B,""||');
+        O.Expect('num 9', 'Yes|ERK Code Code Code: A,B,""||');
+        O.Expect('name 0', 'Yes|ERK Code Code Code: A,B,""||');
+        O.Expect('name 9', 'Yes|ERK Code Code Code: A,B,""||');
+        O.Verify();
     end;
 
     [Test]
@@ -1307,7 +1699,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92055', 'ERK Code Code Code', 'A,B,ABCDEFGHIJKLMNOPQRSTU');
-        O.Finish();
+        O.Expect('num used', 'No||StringLengthExceeded|The length of the string is 21, but it must be less than or equal to 20 characters. Value: ABCDEFGHIJKLMNOPQRSTU');
+        O.Expect('num stmt', 'err:StringLengthExceeded|The length of the string is 21, but it must be less than or equal to 20 characters. Value: ABCDEFGHIJKLMNOPQRSTU|0');
+        O.Expect('name used', 'No||StringLengthExceeded|The length of the string is 21, but it must be less than or equal to 20 characters. Value: ABCDEFGHIJKLMNOPQRSTU');
+        O.Expect('name stmt', 'err:StringLengthExceeded|The length of the string is 21, but it must be less than or equal to 20 characters. Value: ABCDEFGHIJKLMNOPQRSTU|0');
+        O.Expect('num 0', 'No||StringLengthExceeded|The length of the string is 21, but it must be less than or equal to 20 characters. Value: ABCDEFGHIJKLMNOPQRSTU');
+        O.Expect('num 9', 'No||StringLengthExceeded|The length of the string is 21, but it must be less than or equal to 20 characters. Value: ABCDEFGHIJKLMNOPQRSTU');
+        O.Expect('name 0', 'No||StringLengthExceeded|The length of the string is 21, but it must be less than or equal to 20 characters. Value: ABCDEFGHIJKLMNOPQRSTU');
+        O.Expect('name 9', 'No||StringLengthExceeded|The length of the string is 21, but it must be less than or equal to 20 characters. Value: ABCDEFGHIJKLMNOPQRSTU');
+        O.Verify();
     end;
 
     [Test]
@@ -1318,7 +1718,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92034', 'ERK Code Integer', ' A ,"5');
-        O.Finish();
+        O.Expect('num used', 'No||Evaluate|The value "92034:  A ,"5" can''t be evaluated into type RecordID.');
+        O.Expect('num stmt', 'err:Evaluate|The value "92034:  A ,"5" can''t be evaluated into type RecordID.|0');
+        O.Expect('name used', 'No||Evaluate|The value "ERK Code Integer:  A ,"5" can''t be evaluated into type RecordID.');
+        O.Expect('name stmt', 'err:Evaluate|The value "ERK Code Integer:  A ,"5" can''t be evaluated into type RecordID.|0');
+        O.Expect('num 0', 'No||Evaluate|The value "92034:  A ,"5" can''t be evaluated into type RecordID.');
+        O.Expect('num 9', 'No||Evaluate|The value "92034:  A ,"5" can''t be evaluated into type RecordID.');
+        O.Expect('name 0', 'No||Evaluate|The value "ERK Code Integer:  A ,"5" can''t be evaluated into type RecordID.');
+        O.Expect('name 9', 'No||Evaluate|The value "ERK Code Integer:  A ,"5" can''t be evaluated into type RecordID.');
+        O.Verify();
     end;
 
     [Test]
@@ -1329,7 +1737,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92034', 'ERK Code Integer', ' A ,"5"x');
-        O.Finish();
+        O.Expect('num used', 'No||Evaluate|The value "92034:  A ,"5"x" can''t be evaluated into type RecordID.');
+        O.Expect('num stmt', 'err:Evaluate|The value "92034:  A ,"5"x" can''t be evaluated into type RecordID.|0');
+        O.Expect('name used', 'No||Evaluate|The value "ERK Code Integer:  A ,"5"x" can''t be evaluated into type RecordID.');
+        O.Expect('name stmt', 'err:Evaluate|The value "ERK Code Integer:  A ,"5"x" can''t be evaluated into type RecordID.|0');
+        O.Expect('num 0', 'No||Evaluate|The value "92034:  A ,"5"x" can''t be evaluated into type RecordID.');
+        O.Expect('num 9', 'No||Evaluate|The value "92034:  A ,"5"x" can''t be evaluated into type RecordID.');
+        O.Expect('name 0', 'No||Evaluate|The value "ERK Code Integer:  A ,"5"x" can''t be evaluated into type RecordID.');
+        O.Expect('name 9', 'No||Evaluate|The value "ERK Code Integer:  A ,"5"x" can''t be evaluated into type RecordID.');
+        O.Verify();
     end;
 
     [Test]
@@ -1340,7 +1756,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92034', 'ERK Code Integer', ' A ,5');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Code Integer: A,5||');
+        O.Expect('num stmt', 'ok|ERK Code Integer: A,5');
+        O.Expect('name used', 'Yes|ERK Code Integer: A,5||');
+        O.Expect('name stmt', 'ok|ERK Code Integer: A,5');
+        O.Expect('num 0', 'Yes|ERK Code Integer: A,5||');
+        O.Expect('num 9', 'Yes|ERK Code Integer: A,5||');
+        O.Expect('name 0', 'Yes|ERK Code Integer: A,5||');
+        O.Expect('name 9', 'Yes|ERK Code Integer: A,5||');
+        O.Verify();
     end;
 
     [Test]
@@ -1351,7 +1775,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92034', 'ERK Code Integer', 'A, 5');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Code Integer: A,5||');
+        O.Expect('num stmt', 'ok|ERK Code Integer: A,5');
+        O.Expect('name used', 'Yes|ERK Code Integer: A,5||');
+        O.Expect('name stmt', 'ok|ERK Code Integer: A,5');
+        O.Expect('num 0', 'Yes|ERK Code Integer: A,5||');
+        O.Expect('num 9', 'Yes|ERK Code Integer: A,5||');
+        O.Expect('name 0', 'Yes|ERK Code Integer: A,5||');
+        O.Expect('name 9', 'Yes|ERK Code Integer: A,5||');
+        O.Verify();
     end;
 
     [Test]
@@ -1362,7 +1794,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92034', 'ERK Code Integer', 'A,5 ');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Code Integer: A,5||');
+        O.Expect('num stmt', 'ok|ERK Code Integer: A,5');
+        O.Expect('name used', 'Yes|ERK Code Integer: A,5||');
+        O.Expect('name stmt', 'ok|ERK Code Integer: A,5');
+        O.Expect('num 0', 'Yes|ERK Code Integer: A,5||');
+        O.Expect('num 9', 'Yes|ERK Code Integer: A,5||');
+        O.Expect('name 0', 'Yes|ERK Code Integer: A,5||');
+        O.Expect('name 9', 'Yes|ERK Code Integer: A,5||');
+        O.Verify();
     end;
 
     [Test]
@@ -1373,7 +1813,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92034', 'ERK Code Integer', 'A, "5"');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Code Integer: A,5||');
+        O.Expect('num stmt', 'ok|ERK Code Integer: A,5');
+        O.Expect('name used', 'Yes|ERK Code Integer: A,5||');
+        O.Expect('name stmt', 'ok|ERK Code Integer: A,5');
+        O.Expect('num 0', 'Yes|ERK Code Integer: A,5||');
+        O.Expect('num 9', 'Yes|ERK Code Integer: A,5||');
+        O.Expect('name 0', 'Yes|ERK Code Integer: A,5||');
+        O.Expect('name 9', 'Yes|ERK Code Integer: A,5||');
+        O.Verify();
     end;
 
     [Test]
@@ -1384,7 +1832,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92034', 'ERK Code Integer', ' ,5');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Code Integer: "",5||');
+        O.Expect('num stmt', 'ok|ERK Code Integer: "",5');
+        O.Expect('name used', 'Yes|ERK Code Integer: "",5||');
+        O.Expect('name stmt', 'ok|ERK Code Integer: "",5');
+        O.Expect('num 0', 'Yes|ERK Code Integer: "",5||');
+        O.Expect('num 9', 'Yes|ERK Code Integer: "",5||');
+        O.Expect('name 0', 'Yes|ERK Code Integer: "",5||');
+        O.Expect('name 9', 'Yes|ERK Code Integer: "",5||');
+        O.Verify();
     end;
 
     [Test]
@@ -1395,7 +1851,15 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92034', 'ERK Code Integer', 'A, ');
-        O.Finish();
+        O.Expect('num used', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Expect('num stmt', 'err:Evaluate|The value "" can''t be evaluated into type Integer.|0');
+        O.Expect('name used', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Expect('name stmt', 'err:Evaluate|The value "" can''t be evaluated into type Integer.|0');
+        O.Expect('num 0', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Expect('num 9', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Expect('name 0', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Expect('name 9', 'No||Evaluate|The value "" can''t be evaluated into type Integer.');
+        O.Verify();
     end;
 
     [Test]
@@ -1406,7 +1870,34 @@ codeunit 92054 "ERK Key Errors"
     begin
         Initialize();
         EveryForm(O, '92034', 'ERK Code Integer', '"A" ,5');
-        O.Finish();
+        O.Expect('num used', 'Yes|ERK Code Integer: A,5||');
+        O.Expect('num stmt', 'ok|ERK Code Integer: A,5');
+        O.Expect('name used', 'Yes|ERK Code Integer: A,5||');
+        O.Expect('name stmt', 'ok|ERK Code Integer: A,5');
+        O.Expect('num 0', 'Yes|ERK Code Integer: A,5||');
+        O.Expect('num 9', 'Yes|ERK Code Integer: A,5||');
+        O.Expect('name 0', 'Yes|ERK Code Integer: A,5||');
+        O.Expect('name 9', 'Yes|ERK Code Integer: A,5||');
+        O.Verify();
+    end;
+
+    [Test]
+    procedure RecordId_CodeInteger_BlankAndNoInteger()
+    // CLAIM: what Evaluate gives for `A, abc` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92034', 'ERK Code Integer', 'A, abc');
+        O.Expect('num used', 'No||Evaluate|The value "abc" can''t be evaluated into type Integer.');
+        O.Expect('num stmt', 'err:Evaluate|The value "abc" can''t be evaluated into type Integer.|0');
+        O.Expect('name used', 'No||Evaluate|The value "abc" can''t be evaluated into type Integer.');
+        O.Expect('name stmt', 'err:Evaluate|The value "abc" can''t be evaluated into type Integer.|0');
+        O.Expect('num 0', 'No||Evaluate|The value "abc" can''t be evaluated into type Integer.');
+        O.Expect('num 9', 'No||Evaluate|The value "abc" can''t be evaluated into type Integer.');
+        O.Expect('name 0', 'No||Evaluate|The value "abc" can''t be evaluated into type Integer.');
+        O.Expect('name 9', 'No||Evaluate|The value "abc" can''t be evaluated into type Integer.');
+        O.Verify();
     end;
 }
 
