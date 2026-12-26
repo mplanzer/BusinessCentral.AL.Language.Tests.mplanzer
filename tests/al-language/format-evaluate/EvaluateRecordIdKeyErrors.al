@@ -728,4 +728,721 @@ codeunit 92054 "ERK Key Errors"
         O.Expect('R after', '0');
         O.Verify();
     end;
+
+    local procedure Initialize()
+    var
+        Cleanup: Codeunit ALTFixtureCleanup;
+    begin
+        Cleanup.Initialize();
+    end;
+
+    // Used, Stmt and Used with format numbers 0 and 9 of the key text by the table number and by the table name.
+    local procedure EveryForm(var O: Codeunit "Probe Observer"; TableNo: Text; TableName: Text; KeyText: Text)
+    begin
+        Used(O, 'num', TableNo + ': ' + KeyText);
+        Stmt(O, 'num', TableNo + ': ' + KeyText);
+        Used(O, 'name', TableName + ': ' + KeyText);
+        Stmt(O, 'name', TableName + ': ' + KeyText);
+        Numbered(O, 'num', TableNo + ': ' + KeyText, 0);
+        Numbered(O, 'num', TableNo + ': ' + KeyText, 9);
+        Numbered(O, 'name', TableName + ': ' + KeyText, 0);
+        Numbered(O, 'name', TableName + ': ' + KeyText, 9);
+    end;
+
+    // Used with a format number.
+    local procedure Numbered(var O: Codeunit "Probe Observer"; Name: Text; Txt: Text; Number: Integer)
+    var
+        R: RecordId;
+        Ok: Boolean;
+    begin
+        ClearLastError();
+        Ok := Evaluate(R, Txt, Number);
+        O.Observe(Name + ' ' + Format(Number), Format(Ok) + '|' + Format(R) + '|' + GetLastErrorCode() + '|' + GetLastErrorText());
+    end;
+
+    [Test]
+    procedure RecordId_IntegerText_BothValues()
+    // CLAIM: what Evaluate gives for `5,A` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92051', 'ERK Integer Text', '5,A');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_IntegerText_LowerCase()
+    // CLAIM: what Evaluate gives for `5,ab` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92051', 'ERK Integer Text', '5,ab');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_IntegerText_FirstValueOnly()
+    // CLAIM: what Evaluate gives for `5` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92051', 'ERK Integer Text', '5');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_IntegerText_EmptyText()
+    // CLAIM: what Evaluate gives for `5,` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92051', 'ERK Integer Text', '5,');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_IntegerText_EmptyInteger()
+    // CLAIM: what Evaluate gives for `,A` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92051', 'ERK Integer Text', ',A');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_IntegerText_OnlyComma()
+    // CLAIM: what Evaluate gives for `,` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92051', 'ERK Integer Text', ',');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_IntegerText_QuotedEmptyText()
+    // CLAIM: what Evaluate gives for `5,""` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92051', 'ERK Integer Text', '5,""');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_IntegerText_QuotedBlankText()
+    // CLAIM: what Evaluate gives for `5," "` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92051', 'ERK Integer Text', '5," "');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_IntegerText_QuotedComma()
+    // CLAIM: what Evaluate gives for `5,"A,B"` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92051', 'ERK Integer Text', '5,"A,B"');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_IntegerText_UnclosedQuote()
+    // CLAIM: what Evaluate gives for `5,"A` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92051', 'ERK Integer Text', '5,"A');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_IntegerText_AfterClosingQuote()
+    // CLAIM: what Evaluate gives for `5,"A"x` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92051', 'ERK Integer Text', '5,"A"x');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_IntegerText_NoInteger()
+    // CLAIM: what Evaluate gives for `abc,A` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92051', 'ERK Integer Text', 'abc,A');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_IntegerText_TooManyValues()
+    // CLAIM: what Evaluate gives for `5,A,B` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92051', 'ERK Integer Text', '5,A,B');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_IntegerText_TrailingComma()
+    // CLAIM: what Evaluate gives for `5,A,` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92051', 'ERK Integer Text', '5,A,');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_IntegerText_BlankAfterComma()
+    // CLAIM: what Evaluate gives for `5, A` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92051', 'ERK Integer Text', '5, A');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_IntegerText_BlankBeforeComma()
+    // CLAIM: what Evaluate gives for `5 ,A` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92051', 'ERK Integer Text', '5 ,A');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_IntegerText_BlankForInteger()
+    // CLAIM: what Evaluate gives for ` ,A` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92051', 'ERK Integer Text', ' ,A');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_IntegerText_BlankForText()
+    // CLAIM: what Evaluate gives for `5, ` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92051', 'ERK Integer Text', '5, ');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_IntegerText_BlankAfterQuote()
+    // CLAIM: what Evaluate gives for `5,"A" ` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92051', 'ERK Integer Text', '5,"A" ');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_IntegerText_TextTooLong()
+    // CLAIM: what Evaluate gives for `5,ABCDEFGHIJKLMNOPQRSTU` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92051', 'ERK Integer Text', '5,ABCDEFGHIJKLMNOPQRSTU');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_TextInteger_BothValues()
+    // CLAIM: what Evaluate gives for `Ab,5` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92053', 'ERK Text Integer', 'Ab,5');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_TextInteger_FirstValueOnly()
+    // CLAIM: what Evaluate gives for `Ab` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92053', 'ERK Text Integer', 'Ab');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_TextInteger_EmptyText()
+    // CLAIM: what Evaluate gives for `,5` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92053', 'ERK Text Integer', ',5');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_TextInteger_EmptyInteger()
+    // CLAIM: what Evaluate gives for `Ab,` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92053', 'ERK Text Integer', 'Ab,');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_TextInteger_QuotedText()
+    // CLAIM: what Evaluate gives for `"A,B",5` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92053', 'ERK Text Integer', '"A,B",5');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_TextInteger_UnclosedQuote()
+    // CLAIM: what Evaluate gives for `"A,5` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92053', 'ERK Text Integer', '"A,5');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_TextInteger_AfterClosingQuote()
+    // CLAIM: what Evaluate gives for `"A"x,5` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92053', 'ERK Text Integer', '"A"x,5');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_TextInteger_NoInteger()
+    // CLAIM: what Evaluate gives for `A,abc` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92053', 'ERK Text Integer', 'A,abc');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_TextInteger_TooManyValues()
+    // CLAIM: what Evaluate gives for `A,5,6` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92053', 'ERK Text Integer', 'A,5,6');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_TextInteger_BlanksAroundText()
+    // CLAIM: what Evaluate gives for ` Ab ,5` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92053', 'ERK Text Integer', ' Ab ,5');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_TextInteger_BlankForText()
+    // CLAIM: what Evaluate gives for ` ,5` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92053', 'ERK Text Integer', ' ,5');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_TextInteger_BlankForInteger()
+    // CLAIM: what Evaluate gives for `Ab, ` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92053', 'ERK Text Integer', 'Ab, ');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_TextInteger_TextTooLong()
+    // CLAIM: what Evaluate gives for `ABCDEFGHIJKLMNOPQRSTU,5` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92053', 'ERK Text Integer', 'ABCDEFGHIJKLMNOPQRSTU,5');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_ThreeCodes_AllValues()
+    // CLAIM: what Evaluate gives for `A,b,C` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92055', 'ERK Code Code Code', 'A,b,C');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_ThreeCodes_TwoValues()
+    // CLAIM: what Evaluate gives for `A,B` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92055', 'ERK Code Code Code', 'A,B');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_ThreeCodes_OneValue()
+    // CLAIM: what Evaluate gives for `A` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92055', 'ERK Code Code Code', 'A');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_ThreeCodes_EmptyFirst()
+    // CLAIM: what Evaluate gives for `,B,C` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92055', 'ERK Code Code Code', ',B,C');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_ThreeCodes_EmptySecond()
+    // CLAIM: what Evaluate gives for `A,,C` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92055', 'ERK Code Code Code', 'A,,C');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_ThreeCodes_EmptyLast()
+    // CLAIM: what Evaluate gives for `A,B,` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92055', 'ERK Code Code Code', 'A,B,');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_ThreeCodes_EmptyLastTwo()
+    // CLAIM: what Evaluate gives for `A,,` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92055', 'ERK Code Code Code', 'A,,');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_ThreeCodes_OnlyCommas()
+    // CLAIM: what Evaluate gives for `,,` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92055', 'ERK Code Code Code', ',,');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_ThreeCodes_QuotedEmptyFirst()
+    // CLAIM: what Evaluate gives for `"",B,C` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92055', 'ERK Code Code Code', '"",B,C');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_ThreeCodes_QuotedEmptyLast()
+    // CLAIM: what Evaluate gives for `A,B,""` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92055', 'ERK Code Code Code', 'A,B,""');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_ThreeCodes_UnclosedQuote()
+    // CLAIM: what Evaluate gives for `A,"B,C` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92055', 'ERK Code Code Code', 'A,"B,C');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_ThreeCodes_AfterClosingQuote()
+    // CLAIM: what Evaluate gives for `A,"B"x,C` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92055', 'ERK Code Code Code', 'A,"B"x,C');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_ThreeCodes_TooManyValues()
+    // CLAIM: what Evaluate gives for `A,B,C,D` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92055', 'ERK Code Code Code', 'A,B,C,D');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_ThreeCodes_Blanks()
+    // CLAIM: what Evaluate gives for ` A , B , C ` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92055', 'ERK Code Code Code', ' A , B , C ');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_ThreeCodes_BlankForSecond()
+    // CLAIM: what Evaluate gives for `A, ,C` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92055', 'ERK Code Code Code', 'A, ,C');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_ThreeCodes_BlankForLast()
+    // CLAIM: what Evaluate gives for `A,B, ` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92055', 'ERK Code Code Code', 'A,B, ');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_ThreeCodes_CodeTooLong()
+    // CLAIM: what Evaluate gives for `A,B,ABCDEFGHIJKLMNOPQRSTU` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92055', 'ERK Code Code Code', 'A,B,ABCDEFGHIJKLMNOPQRSTU');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_CodeInteger_Blanks_UnclosedQuote()
+    // CLAIM: what Evaluate gives for ` A ,"5` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92034', 'ERK Code Integer', ' A ,"5');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_CodeInteger_Blanks_AfterClosingQuote()
+    // CLAIM: what Evaluate gives for ` A ,"5"x` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92034', 'ERK Code Integer', ' A ,"5"x');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_CodeInteger_Blanks()
+    // CLAIM: what Evaluate gives for ` A ,5` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92034', 'ERK Code Integer', ' A ,5');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_CodeInteger_BlankBeforeInteger()
+    // CLAIM: what Evaluate gives for `A, 5` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92034', 'ERK Code Integer', 'A, 5');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_CodeInteger_BlankAfterInteger()
+    // CLAIM: what Evaluate gives for `A,5 ` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92034', 'ERK Code Integer', 'A,5 ');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_CodeInteger_BlankBeforeQuote()
+    // CLAIM: what Evaluate gives for `A, "5"` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92034', 'ERK Code Integer', 'A, "5"');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_CodeInteger_BlankForCode()
+    // CLAIM: what Evaluate gives for ` ,5` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92034', 'ERK Code Integer', ' ,5');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_CodeInteger_BlankForInteger()
+    // CLAIM: what Evaluate gives for `A, ` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92034', 'ERK Code Integer', 'A, ');
+        O.Finish();
+    end;
+
+    [Test]
+    procedure RecordId_CodeInteger_BlankAfterQuote()
+    // CLAIM: what Evaluate gives for `"A" ,5` as the key text of a table with this key, by number and by name, used, as a statement and with format numbers 0 and 9.
+    var
+        O: Codeunit "Probe Observer";
+    begin
+        Initialize();
+        EveryForm(O, '92034', 'ERK Code Integer', '"A" ,5');
+        O.Finish();
+    end;
+}
+
+// local object: the layout of the primary key is what the tests above check.
+table 92051 "ERK Integer Text"
+{
+    DataClassification = SystemMetadata;
+    fields
+    {
+        field(1; F1; Integer) { }
+        field(2; F2; Text[20]) { }
+    }
+    keys { key(PK; F1, F2) { Clustered = true; } }
+}
+
+// local object: the layout of the primary key is what the tests above check.
+table 92053 "ERK Text Integer"
+{
+    DataClassification = SystemMetadata;
+    fields
+    {
+        field(1; F1; Text[20]) { }
+        field(2; F2; Integer) { }
+    }
+    keys { key(PK; F1, F2) { Clustered = true; } }
+}
+
+// local object: the layout of the primary key is what the tests above check.
+table 92055 "ERK Code Code Code"
+{
+    DataClassification = SystemMetadata;
+    fields
+    {
+        field(1; F1; Code[20]) { }
+        field(2; F2; Code[20]) { }
+        field(3; F3; Code[20]) { }
+    }
+    keys { key(PK; F1, F2, F3) { Clustered = true; } }
 }
