@@ -322,6 +322,42 @@ codeunit 70190 "TP Close Tree Tests"
     end;
 
     [Test]
+    procedure EditList_TwentyPreviousThenView_StepUp_Close()
+    var
+        P: TestPage "TP Close Tree Edit List";
+        I: Integer;
+    begin
+        Initialize();
+        P.OpenEdit();
+        for I := 1 to 20 do
+            P.Previous();
+        P.View().Invoke();
+        WalkEditList(P, 'P', true);
+        Observer.Observe('close', Log.Take());
+        Observer.Expect('day', '10');
+        Observer.Expect('close', 'R10;Q;C;');
+        Observer.Verify();
+    end;
+
+    [Test]
+    procedure EditList_TwentyPreviousThenView_StepUp_Ok()
+    var
+        P: TestPage "TP Close Tree Edit List";
+        I: Integer;
+    begin
+        Initialize();
+        P.OpenEdit();
+        for I := 1 to 20 do
+            P.Previous();
+        P.View().Invoke();
+        WalkEditList(P, 'P', false);
+        Observer.Observe('close', Log.Take());
+        Observer.Expect('day', '10');
+        Observer.Expect('close', 'R10;Q;C;');
+        Observer.Verify();
+    end;
+
+    [Test]
     procedure ListWithFactBox_OpenView_StepUp_Close()
     var
         P: TestPage "TP Close Tree List";

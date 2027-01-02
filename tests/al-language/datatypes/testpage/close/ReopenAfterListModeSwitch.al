@@ -1274,10 +1274,9 @@ codeunit 75643 "RLS Reopen After Switch"
     begin
         Initialize();
         P.OpenEdit();
+        P.Next();
         P.View().Invoke();
         P.Edit().Invoke();
-        P.First();
-        P.Next();
         P.Close();
         Step('closed-1');
         P.OpenEdit();
@@ -1288,7 +1287,7 @@ codeunit 75643 "RLS Reopen After Switch"
         P.Close();
         Step('close-2');
         Observer.Observe('stored', Stored());
-        Observer.Expect('closed-1', '[open agr(10000) agr(20000) agr(30000) agr(10000) agr(10000) agcr(10000) agr(10000) agcr(10000) agr(10000) agcr(10000) agr(20000) agr(20000) agcr(20000) close]');
+        Observer.Expect('closed-1', '[open agr(10000) agr(20000) agr(30000) agr(10000) agr(10000) agcr(10000) agr(20000) agr(20000) agcr(20000) agr(20000) agcr(20000) agr(20000) agcr(20000) close]');
         Observer.Expect('open-2', '[open agr(10000) agr(20000) agr(30000) agr(10000) agr(10000) agcr(10000)]');
         Observer.Expect('enabled', 'No|Yes');
         Observer.Expect('enabled log', '[]');
@@ -1335,10 +1334,9 @@ codeunit 75643 "RLS Reopen After Switch"
     begin
         Initialize();
         P.OpenEdit();
+        P.Next();
         P.View().Invoke();
         P.Edit().Invoke();
-        P.First();
-        P.Next();
         P.Close();
         Step('closed-1');
         P.OpenEdit();
@@ -1348,7 +1346,7 @@ codeunit 75643 "RLS Reopen After Switch"
         P.Close();
         Step('close-2');
         Observer.Observe('stored', Stored());
-        Observer.Expect('closed-1', '[open agr(10000) agr(20000) agr(30000) agr(10000) agr(10000) agcr(10000) agr(10000) agcr(10000) agr(10000) agcr(10000) agr(20000) agr(20000) agcr(20000) close]');
+        Observer.Expect('closed-1', '[open agr(10000) agr(20000) agr(30000) agr(10000) agr(10000) agcr(10000) agr(20000) agr(20000) agcr(20000) agr(20000) agcr(20000) agr(20000) agcr(20000) close]');
         Observer.Expect('open-2', '[open agr(10000) agr(20000) agr(30000) agr(10000) agr(10000) agcr(10000)]');
         Observer.Expect('view-2', 'Server page is not open. []');
         Observer.Expect('row', '10000/a');
@@ -1364,10 +1362,9 @@ codeunit 75643 "RLS Reopen After Switch"
     begin
         Initialize();
         P.OpenEdit();
+        P.Next();
         P.View().Invoke();
         P.Edit().Invoke();
-        P.First();
-        P.Next();
         P.Close();
         Step('closed-1');
         P.OpenEdit();
@@ -1377,7 +1374,7 @@ codeunit 75643 "RLS Reopen After Switch"
         P.Close();
         Step('close-2');
         Observer.Observe('stored', Stored());
-        Observer.Expect('closed-1', '[open agr(10000) agr(20000) agr(30000) agr(10000) agr(10000) agcr(10000) agr(10000) agcr(10000) agr(10000) agcr(10000) agr(20000) agr(20000) agcr(20000) close]');
+        Observer.Expect('closed-1', '[open agr(10000) agr(20000) agr(30000) agr(10000) agr(10000) agcr(10000) agr(20000) agr(20000) agcr(20000) agr(20000) agcr(20000) agr(20000) agcr(20000) close]');
         Observer.Expect('open-2', '[open agr(10000) agr(20000) agr(30000) agr(10000) agr(10000) agcr(10000)]');
         Observer.Expect('edit-2', 'Server page is not open. []');
         Observer.Expect('row', '10000/a');
