@@ -12,7 +12,7 @@
 // BC versions: 27, 28, 29
 
 // local object: a page with code of its own, a collection in a page trigger is under test
-page 77566 "ERR ErrorInfo Collect Page"
+page 77568 "ERR ErrorInfo Collect Page"
 {
     PageType = Card;
     ApplicationArea = All;
@@ -50,7 +50,7 @@ page 77566 "ERR ErrorInfo Collect Page"
 }
 
 // local object: the worker of a page background task, whose session is under test
-codeunit 77567 "ERR ErrorInfo Collect Worker"
+codeunit 77569 "ERR ErrorInfo Collect Worker"
 {
     trigger OnRun()
     var
@@ -105,7 +105,7 @@ codeunit 77567 "ERR ErrorInfo Collect Worker"
     end;
 }
 
-codeunit 77566 "ERR ErrorInfo Collected Fields"
+codeunit 77568 "ERR ErrorInfo Collected Fields"
 {
     Subtype = Test;
     TestPermissions = Disabled;
