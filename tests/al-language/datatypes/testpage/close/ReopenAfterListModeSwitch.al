@@ -902,4 +902,246 @@ codeunit 75643 "RLS Reopen After Switch"
         Observer.Expect('log', '[close]');
         Observer.Verify();
     end;
+
+    // View and Edit taken on a list that closed in edit mode, read after the reopened page stands on no stored row (NewLine).
+    [Test]
+    procedure ClosedInEdit_Reopen_NewLine_Enabled()
+    var
+        P: TestPage "RLS Lines";
+    begin
+        Initialize();
+        P.OpenEdit();
+        P.View().Invoke();
+        P.Edit().Invoke();
+        P.Close();
+        P.OpenEdit();
+        while P.Next() do;
+        Observer.Observe('edit', Format(P.Edit().Enabled()));
+        Observer.Observe('view', Format(P.View().Enabled()));
+        Observer.Observe('line', P."Line No.".Value());
+        P.Close();
+        Observer.Expect('edit', 'No');
+        Observer.Expect('view', 'Yes');
+        Observer.Expect('line', '0');
+        Observer.Verify();
+    end;
+
+    // View and Edit taken on a list that closed in edit mode, read after the reopened page stands on no stored row (EmptyEdit).
+    [Test]
+    procedure ClosedInEdit_Reopen_EmptyEdit_Enabled()
+    var
+        Line: Record "RLS Line";
+        P: TestPage "RLS Lines";
+    begin
+        Initialize();
+        P.OpenEdit();
+        P.View().Invoke();
+        P.Edit().Invoke();
+        P.Close();
+        Line.DeleteAll();
+        P.OpenEdit();
+        Observer.Observe('edit', Format(P.Edit().Enabled()));
+        Observer.Observe('view', Format(P.View().Enabled()));
+        Observer.Observe('line', P."Line No.".Value());
+        P.Close();
+        Observer.Expect('edit', 'No');
+        Observer.Expect('view', 'Yes');
+        Observer.Expect('line', '0');
+        Observer.Verify();
+    end;
+
+    // View and Edit taken on a list that closed in edit mode, read after the reopened page stands on no stored row (EmptyView).
+    [Test]
+    procedure ClosedInEdit_Reopen_EmptyView_Enabled()
+    var
+        Line: Record "RLS Line";
+        P: TestPage "RLS Lines";
+    begin
+        Initialize();
+        P.OpenEdit();
+        P.View().Invoke();
+        P.Edit().Invoke();
+        P.Close();
+        Line.DeleteAll();
+        P.OpenView();
+        Observer.Observe('edit', Format(P.Edit().Enabled()));
+        Observer.Observe('view', Format(P.View().Enabled()));
+        Observer.Observe('line', P."Line No.".Value());
+        P.Close();
+        Observer.Expect('edit', 'No');
+        Observer.Expect('view', 'Yes');
+        Observer.Expect('line', '');
+        Observer.Verify();
+    end;
+
+    // View and Edit taken on a list that closed in view mode, read after the reopened page stands on no stored row (NewLine).
+    [Test]
+    procedure ClosedInView_Reopen_NewLine_Enabled()
+    var
+        P: TestPage "RLS Lines";
+    begin
+        Initialize();
+        P.OpenEdit();
+        if P.Edit().Enabled() then;
+        P.View().Invoke();
+        P.Close();
+        P.OpenEdit();
+        while P.Next() do;
+        Observer.Observe('edit', Format(P.Edit().Enabled()));
+        Observer.Observe('view', Format(P.View().Enabled()));
+        Observer.Observe('line', P."Line No.".Value());
+        P.Close();
+        Observer.Expect('edit', 'Yes');
+        Observer.Expect('view', 'No');
+        Observer.Expect('line', '0');
+        Observer.Verify();
+    end;
+
+    // View and Edit taken on a list that closed in view mode, read after the reopened page stands on no stored row (EmptyEdit).
+    [Test]
+    procedure ClosedInView_Reopen_EmptyEdit_Enabled()
+    var
+        Line: Record "RLS Line";
+        P: TestPage "RLS Lines";
+    begin
+        Initialize();
+        P.OpenEdit();
+        if P.Edit().Enabled() then;
+        P.View().Invoke();
+        P.Close();
+        Line.DeleteAll();
+        P.OpenEdit();
+        Observer.Observe('edit', Format(P.Edit().Enabled()));
+        Observer.Observe('view', Format(P.View().Enabled()));
+        Observer.Observe('line', P."Line No.".Value());
+        P.Close();
+        Observer.Expect('edit', 'Yes');
+        Observer.Expect('view', 'No');
+        Observer.Expect('line', '0');
+        Observer.Verify();
+    end;
+
+    // View and Edit taken on a list that closed in view mode, read after the reopened page stands on no stored row (EmptyView).
+    [Test]
+    procedure ClosedInView_Reopen_EmptyView_Enabled()
+    var
+        Line: Record "RLS Line";
+        P: TestPage "RLS Lines";
+    begin
+        Initialize();
+        P.OpenEdit();
+        if P.Edit().Enabled() then;
+        P.View().Invoke();
+        P.Close();
+        Line.DeleteAll();
+        P.OpenView();
+        Observer.Observe('edit', Format(P.Edit().Enabled()));
+        Observer.Observe('view', Format(P.View().Enabled()));
+        Observer.Observe('line', P."Line No.".Value());
+        P.Close();
+        Observer.Expect('edit', 'Yes');
+        Observer.Expect('view', 'No');
+        Observer.Expect('line', '');
+        Observer.Verify();
+    end;
+
+    // Next on a list switched to view mode, before Close: the reads of each step.
+    [Test]
+    procedure OpenEdit_First_View_Next_Close_Log()
+    var
+        P: TestPage "RLS Lines";
+    begin
+        Initialize();
+        P.OpenEdit();
+        P.First();
+        Step('open');
+        P.View().Invoke();
+        Step('view');
+        P.Next();
+        Step('move');
+        Observer.Observe('row', P."Line No.".Value());
+        P.Close();
+        Step('close');
+        Observer.Expect('open', '[open agr(10000) agr(20000) agr(30000) agr(10000) agr(10000) agcr(10000)]');
+        Observer.Expect('view', '[agr(10000) agcr(10000)]');
+        Observer.Expect('move', '[agr(20000) agr(20000) agcr(20000)]');
+        Observer.Expect('row', '20000');
+        Observer.Expect('close', '[close]');
+        Observer.Verify();
+    end;
+
+    // Last on a list switched to view mode, before Close: the reads of each step.
+    [Test]
+    procedure OpenEdit_First_View_Last_Close_Log()
+    var
+        P: TestPage "RLS Lines";
+    begin
+        Initialize();
+        P.OpenEdit();
+        P.First();
+        Step('open');
+        P.View().Invoke();
+        Step('view');
+        P.Last();
+        Step('move');
+        Observer.Observe('row', P."Line No.".Value());
+        P.Close();
+        Step('close');
+        Observer.Expect('open', '[open agr(10000) agr(20000) agr(30000) agr(10000) agr(10000) agcr(10000)]');
+        Observer.Expect('view', '[agr(10000) agcr(10000)]');
+        Observer.Expect('move', '[agr(30000) agr(30000) agcr(30000)]');
+        Observer.Expect('row', '30000');
+        Observer.Expect('close', '[close]');
+        Observer.Verify();
+    end;
+
+    // Previous on a list switched to view mode, before Close: the reads of each step.
+    [Test]
+    procedure OpenEdit_Last_View_Previous_Close_Log()
+    var
+        P: TestPage "RLS Lines";
+    begin
+        Initialize();
+        P.OpenEdit();
+        P.Last();
+        Step('open');
+        P.View().Invoke();
+        Step('view');
+        P.Previous();
+        Step('move');
+        Observer.Observe('row', P."Line No.".Value());
+        P.Close();
+        Step('close');
+        Observer.Expect('open', '[open agr(10000) agr(20000) agr(30000) agr(10000) agr(10000) agcr(10000) new agcr(0) agr(30000) agr(30000) agcr(30000)]');
+        Observer.Expect('view', '[agr(30000) agcr(30000)]');
+        Observer.Expect('move', '[agr(20000) agr(20000) agcr(20000)]');
+        Observer.Expect('row', '20000');
+        Observer.Expect('close', '[close]');
+        Observer.Verify();
+    end;
+
+    // First on a list switched to view mode, before Close: the reads of each step.
+    [Test]
+    procedure OpenEdit_Last_View_First_Close_Log()
+    var
+        P: TestPage "RLS Lines";
+    begin
+        Initialize();
+        P.OpenEdit();
+        P.Last();
+        Step('open');
+        P.View().Invoke();
+        Step('view');
+        P.First();
+        Step('move');
+        Observer.Observe('row', P."Line No.".Value());
+        P.Close();
+        Step('close');
+        Observer.Expect('open', '[open agr(10000) agr(20000) agr(30000) agr(10000) agr(10000) agcr(10000) new agcr(0) agr(30000) agr(30000) agcr(30000)]');
+        Observer.Expect('view', '[agr(30000) agcr(30000)]');
+        Observer.Expect('move', '[agr(10000) agr(10000) agcr(10000)]');
+        Observer.Expect('row', '10000');
+        Observer.Expect('close', '[close]');
+        Observer.Verify();
+    end;
 }
